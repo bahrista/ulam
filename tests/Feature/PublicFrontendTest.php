@@ -15,6 +15,8 @@ class PublicFrontendTest extends TestCase
             ->assertSee('OFFICIAL COMPANY PROFILE VIDEO')
             ->assertSee('CEO MESSAGE')
             ->assertSee('info@ulam.id')
+            ->assertSee('/assets/images/Certifications/msc.png')
+            ->assertSee('/assets/images/Certifications/proper.png')
             ->assertDontSee('/business-line');
 
         $this->get('/about')
@@ -83,6 +85,7 @@ class PublicFrontendTest extends TestCase
         }
 
         foreach (UlamContent::certifications() as $cert) {
+            $this->assertNotSame('/assets/images/Certifications/dummy.jpg', $cert['logo'], "Placeholder logo still used for: {$cert['code']}");
             $this->assertTrue(UlamContent::assetExists($cert['logo']), "Missing cert logo: {$cert['logo']}");
         }
 

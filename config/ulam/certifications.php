@@ -14,7 +14,7 @@ return [
     [
         'code' => 'MSC',
         'name' => 'Marine Stewardship Council',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/msc.png',
         'group' => [
             'en' => 'Sustainability',
             'id' => 'Keberlanjutan',
@@ -27,7 +27,7 @@ return [
     [
         'code' => 'Dolphin Safe',
         'name' => 'Earth Island Institute',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/dolphin-safe.png',
         'group' => [
             'en' => 'Sustainability',
             'id' => 'Keberlanjutan',
@@ -40,7 +40,7 @@ return [
     [
         'code' => 'IPNLF',
         'name' => 'International Pole & Line Foundation',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/ipnlf.png',
         'group' => [
             'en' => 'Membership',
             'id' => 'Keanggotaan',
@@ -53,7 +53,7 @@ return [
     [
         'code' => 'Indonesian Tuna',
         'name' => 'Sustainable by Tradition',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/indonesian-tuna.png',
         'group' => [
             'en' => 'Membership',
             'id' => 'Keanggotaan',
@@ -105,7 +105,7 @@ return [
     [
         'code' => 'Kosher',
         'name' => 'Orthodox Union (OU)',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/kosher.png',
         'group' => [
             'en' => 'Product Certification',
             'id' => 'Sertifikasi Produk',
@@ -118,7 +118,7 @@ return [
     [
         'code' => 'Sedex',
         'name' => 'Supplier Ethical Data Exchange',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/sedex.png',
         'group' => [
             'en' => 'Ethical Trade',
             'id' => 'Etika Bisnis',
@@ -131,7 +131,7 @@ return [
     [
         'code' => 'PROPER',
         'name' => 'Environmental Performance Rating',
-        'logo' => '/assets/images/Certifications/dummy.jpg',
+        'logo' => '/assets/images/Certifications/proper.png',
         'group' => [
             'en' => 'Environment',
             'id' => 'Lingkungan',
