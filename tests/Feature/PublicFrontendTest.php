@@ -11,9 +11,9 @@ class PublicFrontendTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('ULAM · PROTEIN FROM INDONESIAN WATERS')
-            ->assertSee('OFFICIAL COMPANY PROFILE VIDEO')
-            ->assertSee('CEO MESSAGE')
+            ->assertSee('ULAM · PROTEIN PERAIRAN NUSANTARA')
+            ->assertSee('VIDEO COMPANY PROFILE RESMI')
+            ->assertSee('PESAN DIREKTUR UTAMA')
             ->assertSee('info@ulam.id')
             ->assertSee('/assets/images/Certifications/msc.png')
             ->assertSee('/assets/images/Certifications/proper.png')
@@ -21,22 +21,22 @@ class PublicFrontendTest extends TestCase
 
         $this->get('/about')
             ->assertOk()
-            ->assertSee('ABOUT ULAM')
+            ->assertSee('TENTANG ULAM')
             ->assertDontSee('/business-line');
 
         $this->get('/products')
             ->assertOk()
-            ->assertSee('Certified Seafood Across Every Segment')
+            ->assertSee('Produk Perikanan Bersertifikat untuk Setiap Segmen')
             ->assertDontSee('/business-line');
 
         $this->get('/products?category=canned-tuna')->assertOk()->assertSee('Tuna Royale');
-        $this->get('/insight/sustainability')->assertOk()->assertSee('SUSTAINABILITY ACTION');
-        $this->get('/insight/recipe')->assertOk()->assertSee('Ulam Tuna Fried Rice');
-        $this->get('/insight/article')->assertOk()->assertSee('Inside Ulam’s End-to-End Indonesian Seafood Value Chain');
+        $this->get('/insight/sustainability')->assertOk()->assertSee('AKSI KEBERLANJUTAN');
+        $this->get('/insight/recipe')->assertOk()->assertSee('Nasi Goreng Tuna Ulam');
+        $this->get('/insight/article')->assertOk()->assertSee('Mengenal Rantai Nilai Perikanan Terintegrasi Ulam');
 
         $this->get('/partner')
             ->assertOk()
-            ->assertSee('Partner Directly with Ulam')
+            ->assertSee('Bermitra Langsung dengan Ulam')
             ->assertDontSee('/business-line');
     }
 
@@ -57,13 +57,13 @@ class PublicFrontendTest extends TestCase
         foreach (UlamContent::recipes() as $recipe) {
             $this->get('/insight/recipe/'.$recipe['slug'])
                 ->assertOk()
-                ->assertSee($recipe['title']['en']);
+                ->assertSee($recipe['title']['id']);
         }
 
         foreach (UlamContent::articles() as $article) {
             $this->get('/insight/article/'.$article['slug'])
                 ->assertOk()
-                ->assertSee($article['title']['en']);
+                ->assertSee($article['title']['id']);
         }
     }
 
@@ -104,27 +104,31 @@ class PublicFrontendTest extends TestCase
 
     public function test_locale_switching_persists_in_session_across_pages(): void
     {
-        $this->from('/')
-            ->post('/locale/id')
-            ->assertRedirect('/')
-            ->assertSessionHas('locale', 'id');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('ULAM · PROTEIN PERAIRAN NUSANTARA');
 
-        $this->withSession(['locale' => 'id'])
+        $this->from('/')
+            ->post('/locale/en')
+            ->assertRedirect('/')
+            ->assertSessionHas('locale', 'en');
+
+        $this->withSession(['locale' => 'en'])
             ->get('/')
             ->assertOk()
-            ->assertSee('ULAM · PROTEIN PERAIRAN NUSANTARA')
-            ->assertSee('PESAN DIREKTUR UTAMA')
-            ->assertSee('Jadi Mitra Kami');
+            ->assertSee('ULAM · PROTEIN FROM INDONESIAN WATERS')
+            ->assertSee('CEO MESSAGE')
+            ->assertSee('Become a Partner');
 
-        $this->withSession(['locale' => 'id'])
+        $this->withSession(['locale' => 'en'])
             ->get('/about')
             ->assertOk()
-            ->assertSee('TENTANG ULAM');
+            ->assertSee('ABOUT ULAM');
 
         $this->from('/about')
-            ->post('/locale/en')
+            ->post('/locale/id')
             ->assertRedirect('/about')
-            ->assertSessionHas('locale', 'en');
+            ->assertSessionHas('locale', 'id');
     }
 
     public function test_partner_form_supports_query_prefill_validation_and_submission(): void
@@ -159,7 +163,7 @@ class PublicFrontendTest extends TestCase
 
         $this->followRedirects($response)
             ->assertOk()
-            ->assertSee('Partnership Inquiry Received')
+            ->assertSee('Permintaan Kemitraan Diterima')
             ->assertSee('UL-')
             ->assertSee('Daniel Carter')
             ->assertSee('Pacific Seafood Imports LLC');

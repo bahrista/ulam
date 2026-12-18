@@ -10,16 +10,16 @@ use Symfony\Component\HttpFoundation\Response;
 class SetLocale
 {
     /**
-     * Handle an incoming request by applying the session locale (EN / ID).
+     * Handle an incoming request by applying the session locale (ID / EN).
      *
      * @param  Closure(Request): Response  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->session()->get('locale', config('app.locale', 'en'));
+        $locale = $request->session()->get('locale', config('app.locale', 'id'));
 
         if (! in_array($locale, ['en', 'id'], true)) {
-            $locale = 'en';
+            $locale = 'id';
         }
 
         App::setLocale($locale);

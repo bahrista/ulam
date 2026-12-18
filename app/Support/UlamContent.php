@@ -23,7 +23,7 @@ class UlamContent
             return $value[$lang];
         }
 
-        return $value['en'] ?? '';
+        return $value['id'] ?? $value['en'] ?? '';
     }
 
     /**

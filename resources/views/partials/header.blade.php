@@ -49,19 +49,19 @@
             </div>
         </nav>
 
-        {{-- Right Controls: EN | ID Switch + Become a Partner CTA + Mobile Toggle --}}
+        {{-- Right Controls: ID | EN Switch + Become a Partner CTA + Mobile Toggle --}}
         <div class="flex items-center gap-2.5 sm:gap-3">
             <div class="inline-flex items-center rounded-full bg-slate-100 p-1 border border-slate-200/80 text-xs font-semibold" role="group" aria-label="{{ __('site.common.language_switch') }}">
-                <form action="{{ route('locale.switch', ['locale' => 'en']) }}" method="POST" class="inline">
-                    @csrf
-                    <button type="submit" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer {{ $locale === 'en' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:text-navy-900' }}" aria-pressed="{{ $locale === 'en' ? 'true' : 'false' }}">
-                        EN
-                    </button>
-                </form>
                 <form action="{{ route('locale.switch', ['locale' => 'id']) }}" method="POST" class="inline">
                     @csrf
                     <button type="submit" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer {{ $locale === 'id' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:text-navy-900' }}" aria-pressed="{{ $locale === 'id' ? 'true' : 'false' }}">
                         ID
+                    </button>
+                </form>
+                <form action="{{ route('locale.switch', ['locale' => 'en']) }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit" class="px-2.5 py-1 rounded-full transition-colors cursor-pointer {{ $locale === 'en' ? 'bg-navy-900 text-white' : 'text-slate-600 hover:text-navy-900' }}" aria-pressed="{{ $locale === 'en' ? 'true' : 'false' }}">
+                        EN
                     </button>
                 </form>
             </div>

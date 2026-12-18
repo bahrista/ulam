@@ -108,7 +108,7 @@ class SiteController extends Controller
     public function switchLocale(Request $request, string $locale): RedirectResponse
     {
         if (! in_array($locale, ['en', 'id'], true)) {
-            $locale = 'en';
+            $locale = 'id';
         }
 
         $request->session()->put('locale', $locale);
