@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+    --color-navy-950: #07192E;
+    --color-navy-900: #0B2545;
+    --color-navy-800: #133A63;
+    --color-navy-700: #1C4E80;
+
+    --color-ocean-600: #006BA6;
+    --color-ocean-500: #0077B6;
+    --color-ocean-400: #0096C7;
+    --color-ocean-200: #BAE0F0;
+    --color-ocean-100: #E6F4FA;
+    --color-ocean-50: #F2F9FC;
+
+    --color-gold-500: #C89B3C;
+    --color-gold-100: #FBF5E6;
+
+    --color-mist: #F6F9FC;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: #0B2545;
+        background-color: #FFFFFF;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+}
+
+.nav-dropdown-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all 0.2s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown-panel,
+.nav-dropdown:focus-within .nav-dropdown-panel,
+.nav-dropdown.open .nav-dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.card-lift {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -12px rgba(11, 37, 69, 0.12);
+    border-color: #BDD8E8;
+}
+
+.page-fade {
+    animation: pageFadeIn 0.28s ease-out;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.img-zoom {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-zoom {
+    transform: scale(1.04);
+}
