@@ -4,10 +4,8 @@
     @php
         use App\Support\UlamContent;
         $firstChapter = $comproChapters[0] ?? null;
-        $foodHeroImg = $site['assets']['food_hero'] ?? '/assets/images/Upload/food-hero.webp';
-        $heroProducts = array_values(array_filter($products, fn (array $p): bool => ($p['tier'] ?? '') === 'hero'));
-        $offlinePrimary = $site['offline_retail']['primary'] ?? ['Alfamart', 'Indomaret'];
-        $offlineSupermarkets = $site['offline_retail']['supermarkets'] ?? ['Superindo', 'Tip Top', 'Hari-Hari', 'Hypermart'];
+        $heroImg = $site['assets']['hero_ocean'] ?? '/assets/images/Upload/hero-banner.jpg';
+        $offlineRetails = $site['offline_retail'] ?? [];
         $onlineMarkets = $site['online_markets'] ?? [];
         $chaptersJson = json_encode(array_map(fn (array $ch): array => [
             'img' => asset(ltrim($ch['img'], '/')),
@@ -16,61 +14,46 @@
     @endphp
 
     <div class="page-fade">
-        {{-- 1. HERO SECTION (Mobile-first Bento Split on Soft Ice Canvas) --}}
-        <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-14 lg:pt-10 lg:pb-20">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div class="lg:col-span-6 space-y-6">
-                    <span class="ulam-pill-dark px-4 py-1.5 text-[11px] sm:text-xs">
-                        {{ __('site.hero.eyebrow') }}
-                    </span>
-                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-display font-extrabold text-teal-dark leading-[1.12]">
-                        {{ __('site.hero.headline') }}
-                    </h1>
-                    <p class="text-[16px] sm:text-[18px] text-muted leading-relaxed max-w-xl">
-                        {{ __('site.hero.subtext') }}
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="#katalog-ulam" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-teal-primary hover:bg-teal-dark text-white font-bold text-[15px] transition-colors shadow-sm min-h-[48px]">
-                            <span>{{ __('site.hero.cta1') }}</span>
-                            <svg class="w-4 h-4 text-aqua" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
-                        </a>
-                        <a href="#tempat-beli" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-aqua hover:bg-aqua-soft text-teal-dark font-extrabold text-[15px] transition-colors shadow-sm min-h-[48px]">
-                            <span>{{ __('site.hero.cta2') }}</span>
-                        </a>
-                        <button type="button" id="hero-watch-compro" class="inline-flex items-center gap-2 px-4 py-3 rounded-full text-teal-primary hover:text-teal-dark font-bold text-sm transition-colors cursor-pointer min-h-[48px]">
-                            <span class="w-7 h-7 rounded-full bg-aqua-soft flex items-center justify-center">
-                                <svg class="w-3 h-3 fill-teal-dark ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </span>
-                            <span>{{ __('site.hero.cta3') }}</span>
-                        </button>
+        {{-- 1. HERO SECTION --}}
+        <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 lg:pb-24">
+            <div class="relative rounded-3xl sm:rounded-[36px] overflow-hidden bg-teal-dark shadow-lg aspect-[16/10] sm:aspect-[16/8.2] lg:aspect-[21/9.5]">
+                <x-media-image
+                    :src="$heroImg"
+                    alt="Ulam Protein Perairan Nusantara"
+                    class="w-full h-full object-cover object-center"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-teal-dark/75 via-teal-dark/20 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 -mt-12 sm:-mt-20 lg:-mt-24 mx-2 sm:mx-8 lg:mx-12 bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_20px_50px_-20px_rgba(7,66,73,0.18)] border-[1.5px] border-aqua">
+                <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+                    <div class="lg:col-span-8 space-y-4">
+                        <p class="text-xs font-bold uppercase tracking-[0.18em] text-teal-primary">{{ __('site.hero.eyebrow') }}</p>
+                        <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-display font-extrabold text-teal-dark leading-[1.14]">
+                            {{ __('site.hero.headline') }}
+                        </h1>
+                    </div>
+                    <div class="lg:col-span-4">
+                        <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
+                            {{ __('site.hero.subtext') }}
+                        </p>
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 space-y-4">
-                    <div class="rounded-[24px] overflow-hidden border-2 border-aqua bg-white shadow-[0_18px_40px_-20px_rgba(7,66,73,0.22)] aspect-[16/10] sm:aspect-[16/10]">
-                        <x-media-image
-                            :src="$foodHeroImg"
-                            alt="Ulam Protein Perairan Nusantara"
-                            class="w-full h-full object-cover"
-                        />
-                    </div>
-
-                    {{-- Phase 1 Hero Product Strip (Clean & Uncluttered) --}}
-                    <div class="space-y-2">
-                        <p class="text-xs font-extrabold uppercase tracking-[0.12em] text-teal-primary px-1">
-                            {{ __('site.hero.hero_strip_label') }}
-                        </p>
-                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                            @foreach ($heroProducts as $heroItem)
-                                <a href="{{ route('products.show', ['slug' => $heroItem['slug']]) }}" class="group bg-white rounded-2xl border-[1.5px] border-aqua p-2.5 card-lift flex flex-col items-center text-center sm:flex-row sm:text-left gap-2 sm:gap-3">
-                                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-canvas shrink-0">
-                                        <x-media-image :src="$heroItem['img']" :alt="$heroItem['name']" class="w-full h-full object-cover img-zoom" />
-                                    </div>
-                                    <span class="font-display font-bold text-xs sm:text-sm text-teal-dark group-hover:text-teal-primary leading-tight">{{ $heroItem['name'] }}</span>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
+                <div class="mt-8 pt-6 border-t border-aqua/45 flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="#katalog-ulam" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-teal-primary hover:bg-teal-dark text-white font-semibold text-[15px] transition-colors shadow-sm min-h-[48px]">
+                        <span>{{ __('site.hero.cta1') }}</span>
+                        <svg class="w-4 h-4 text-aqua" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                    </a>
+                    <a href="#tempat-beli" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-aqua hover:bg-aqua-soft text-teal-dark font-bold text-[15px] transition-colors shadow-sm min-h-[48px]">
+                        <span>{{ __('site.hero.cta2') }}</span>
+                    </a>
+                    <button type="button" id="hero-watch-compro" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-aqua-tint text-teal-primary font-semibold text-[15px] border-[1.5px] border-aqua transition-colors cursor-pointer min-h-[48px]">
+                        <span class="w-6 h-6 rounded-full bg-aqua-soft flex items-center justify-center">
+                            <svg class="w-3 h-3 fill-teal-dark ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                        <span>{{ __('site.hero.cta3') }}</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -233,33 +216,19 @@
                         </p>
                     </div>
 
-                    <div class="space-y-5">
-                        <div>
-                            <p class="text-xs font-extrabold uppercase tracking-[0.12em] text-teal-primary mb-2.5">
-                                {{ __('site.where_to_buy.primary_badge') }}
-                            </p>
-                            <div class="grid sm:grid-cols-2 gap-3">
-                                @foreach ($offlinePrimary as $store)
-                                    <div class="bg-aqua-soft border-2 border-aqua rounded-2xl px-5 py-4 flex items-center justify-between">
-                                        <span class="font-display font-extrabold text-lg text-teal-dark">{{ $store }}</span>
-                                        <span class="w-7 h-7 rounded-full bg-teal-primary text-aqua flex items-center justify-center text-xs font-bold" aria-hidden="true">★</span>
-                                    </div>
-                                @endforeach
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
+                        @foreach ($offlineRetails as $retail)
+                            <div
+                                class="bg-white border-[1.5px] border-aqua/75 rounded-2xl p-4 sm:p-5 h-24 sm:h-28 flex items-center justify-center card-lift shadow-[0_8px_22px_-16px_rgba(7,66,73,0.18)]"
+                                title="{{ $retail['name'] }}"
+                            >
+                                <x-media-image
+                                    :src="$retail['logo']"
+                                    :alt="$retail['name']"
+                                    class="max-h-12 sm:max-h-14 max-w-full w-auto object-contain"
+                                />
                             </div>
-                        </div>
-
-                        <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted mb-2.5">
-                                {{ __('site.where_to_buy.supermarket_label') }}
-                            </p>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                @foreach ($offlineSupermarkets as $market)
-                                    <div class="bg-canvas border border-aqua/70 rounded-xl px-3.5 py-3 text-center font-display font-bold text-sm text-teal-dark">
-                                        {{ $market }}
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
 

@@ -9,9 +9,10 @@ class PublicFrontendTest extends TestCase
 {
     public function test_home_and_static_pages_render_successfully_without_business_line(): void
     {
-        $this->get('/')
+        $homeResponse = $this->get('/')
             ->assertOk()
             ->assertSee('PROTEIN PERAIRAN NUSANTARA')
+            ->assertSee('/assets/images/Upload/hero-banner.jpg')
             ->assertSee('Isabella')
             ->assertSee('Frabelle')
             ->assertSee('Tuna Royale')
@@ -26,6 +27,11 @@ class PublicFrontendTest extends TestCase
             ->assertSee('/assets/images/Certifications/msc.png')
             ->assertSee('/assets/images/Certifications/proper.png')
             ->assertDontSee('/business-line');
+
+        foreach (UlamContent::site()['offline_retail'] ?? [] as $retail) {
+            $homeResponse->assertSee($retail['logo'])
+                ->assertSee($retail['name']);
+        }
 
         $this->get('/about')
             ->assertOk()
@@ -88,6 +94,10 @@ class PublicFrontendTest extends TestCase
     {
         foreach (UlamContent::site()['assets'] ?? [] as $assetPath) {
             $this->assertTrue(UlamContent::assetExists($assetPath), "Missing site asset: {$assetPath}");
+        }
+
+        foreach (UlamContent::site()['offline_retail'] ?? [] as $retail) {
+            $this->assertTrue(UlamContent::assetExists($retail['logo']), "Missing retail logo: {$retail['logo']}");
         }
 
         foreach (UlamContent::products() as $product) {

@@ -38,15 +38,29 @@ return [
     ],
 
     'offline_retail' => [
-        'primary' => [
-            'Alfamart',
-            'Indomaret',
+        [
+            'name' => 'Alfamart',
+            'logo' => '/assets/images/Retail/alfamart.svg',
         ],
-        'supermarkets' => [
-            'Superindo',
-            'Tip Top',
-            'Hari-Hari',
-            'Hypermart',
+        [
+            'name' => 'Indomaret',
+            'logo' => '/assets/images/Retail/indomaret.svg',
+        ],
+        [
+            'name' => 'Super Indo',
+            'logo' => '/assets/images/Retail/superindo.svg',
+        ],
+        [
+            'name' => 'Tip Top Supermarket',
+            'logo' => '/assets/images/Retail/tiptop.png',
+        ],
+        [
+            'name' => 'Hari-Hari Pasar Swalayan',
+            'logo' => '/assets/images/Retail/hari-hari.png',
+        ],
+        [
+            'name' => 'Hypermart',
+            'logo' => '/assets/images/Retail/hypermart.svg',
         ],
     ],
 

@@ -18,7 +18,6 @@ return [
         'cta1' => 'Lihat Katalog',
         'cta2' => 'Belanja Sekarang',
         'cta3' => 'Tonton Profil Ulam',
-        'hero_strip_label' => 'Fokus Fase 1 · Tuna Kaleng Siap Olah',
     ],
     'why_ulam' => [
         'eyebrow' => 'KENAPA ULAM',
@@ -83,8 +82,6 @@ return [
         'offline_eyebrow' => 'OFFLINE RETAIL',
         'offline_title' => 'Minimarket & Supermarket Terdekat',
         'offline_desc' => 'Stok cepat saat belanja kebutuhan harian. Tersedia di minimarket utama dan jaringan supermarket nasional.',
-        'primary_badge' => '★ Channel Utama',
-        'supermarket_label' => 'Jaringan Supermarket Lainnya',
         'online_eyebrow' => 'ONLINE MARKET',
         'online_title' => 'Belanja di Ulam Official Store',
         'online_desc' => 'Nikmati promo bundling dan pengiriman aman langsung ke dapur Ulamara dari kanal resmi Ulam.',

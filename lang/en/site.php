@@ -18,7 +18,6 @@ return [
         'cta1' => 'View Catalog',
         'cta2' => 'Shop Now',
         'cta3' => 'Watch Ulam Profile',
-        'hero_strip_label' => 'Phase 1 Focus · Ready-to-Cook Canned Tuna',
     ],
     'why_ulam' => [
         'eyebrow' => 'WHY ULAM',
@@ -83,8 +82,6 @@ return [
         'offline_eyebrow' => 'OFFLINE RETAIL',
         'offline_title' => 'Nearby Minimarkets & Supermarkets',
         'offline_desc' => 'Available nationwide at leading minimarkets and modern grocery chains.',
-        'primary_badge' => '★ Primary Channels',
-        'supermarket_label' => 'More Supermarket Partners',
         'online_eyebrow' => 'ONLINE MARKET',
         'online_title' => 'Shop at Ulam Official Store',
         'online_desc' => 'Order authentic bundles delivered straight to your kitchen from our official digital stores.',
