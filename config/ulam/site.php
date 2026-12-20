@@ -6,12 +6,15 @@
 |--------------------------------------------------------------------------
 |
 | Centralized paths for verified local assets under public/assets/ as well
-| as corporate contact details, marketplaces, and social channels.
+| as official Ulam brand channels, retail partners, and contact details.
 |
 */
 
 return [
     'brand' => 'Ulam',
+    'tagline' => 'Protein Perairan Nusantara',
+    'hashtag' => '#ProteinPerairanNusantara',
+    'website' => 'ulam.co.id',
 
     'assets' => [
         'logo_light' => '/assets/logo/ulam-logo.svg',
@@ -24,33 +27,68 @@ return [
     ],
 
     'contact' => [
-        'address' => 'RT.7/RW.3, Senayan, Kebayoran Baru, South Jakarta City, Jakarta 12190, Indonesia',
-        'email' => 'info@ulam.id',
+        'address' => 'RT.7/RW.3, Senayan, Kebayoran Baru, Jakarta Selatan 12190, Indonesia',
+        'email' => 'info@ulam.co.id',
+    ],
+
+    'accounts' => [
+        'social_handle' => '@proteindariulam',
+        'linkedin_name' => 'Ulam Indonesia',
+        'ecommerce_name' => 'Ulam Official Store',
+    ],
+
+    'offline_retail' => [
+        'primary' => [
+            'Alfamart',
+            'Indomaret',
+        ],
+        'supermarkets' => [
+            'Superindo',
+            'Tip Top',
+            'Hari-Hari',
+            'Hypermart',
+        ],
+    ],
+
+    'online_markets' => [
+        [
+            'name' => 'TikTok Shop',
+            'handle' => '@proteindariulam',
+            'url' => 'https://www.tiktok.com/@proteindariulam',
+        ],
+        [
+            'name' => 'Shopee',
+            'handle' => 'Ulam Official Store',
+            'url' => 'https://shopee.co.id',
+        ],
+        [
+            'name' => 'Tokopedia',
+            'handle' => 'Ulam Official Store',
+            'url' => 'https://www.tokopedia.com',
+        ],
     ],
 
     'marketplaces' => [
+        'TikTok Shop',
         'Shopee',
         'Tokopedia',
-        'TikTok Shop',
-        'Lazada',
     ],
 
     'socials' => [
-        'linkedin' => [
-            'label' => 'LinkedIn',
-            'param' => 'linkedin',
+        'tiktok' => [
+            'label' => 'TikTok',
+            'handle' => '@proteindariulam',
+            'url' => 'https://www.tiktok.com/@proteindariulam',
         ],
         'instagram' => [
             'label' => 'Instagram',
-            'param' => 'instagram',
+            'handle' => '@proteindariulam',
+            'url' => 'https://www.instagram.com/proteindariulam',
         ],
-        'facebook' => [
-            'label' => 'Facebook',
-            'param' => 'facebook',
-        ],
-        'youtube' => [
-            'label' => 'YouTube',
-            'param' => 'youtube',
+        'linkedin' => [
+            'label' => 'LinkedIn',
+            'handle' => 'Ulam Indonesia',
+            'url' => 'https://www.linkedin.com',
         ],
     ],
 ];

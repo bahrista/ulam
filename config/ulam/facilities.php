@@ -6,7 +6,7 @@
 |--------------------------------------------------------------------------
 |
 | Static structured content (phase 1, no database). Bilingual values use
-| ['en' => ..., 'id' => ...] and are resolved with the tr() helper.
+| ['id' => ..., 'en' => ...] and are resolved with the UlamContent::tr() helper.
 |
 */
 
@@ -16,51 +16,51 @@ return [
         'city' => 'Jakarta',
         'region' => 'DKI Jakarta',
         'type' => [
-            'en' => 'Head Office',
             'id' => 'Kantor Pusat',
+            'en' => 'Head Office',
         ],
         'desc' => [
-            'en' => 'Ulam head office in Senayan, South Jakarta serving international buyers, corporate partners, and commercial inquiries.',
-            'id' => 'Kantor pusat Ulam di Senayan, Jakarta Selatan sebagai titik kontak utama bagi mitra internasional dan komersial.',
+            'id' => 'Kantor pusat Ulam di Senayan, Jakarta Selatan yang melayani koordinasi ritel nasional, mitra HoReCa, dan ekspor.',
+            'en' => 'Ulam head office in Senayan, South Jakarta supporting national retail, HoReCa, and export partnerships.',
         ],
     ],
     [
         'num' => '02',
         'city' => 'Bitung',
-        'region' => 'North Sulawesi',
+        'region' => 'Sulawesi Utara',
         'type' => [
-            'en' => 'Production Facility',
             'id' => 'Fasilitas Produksi',
+            'en' => 'Production Facility',
         ],
         'desc' => [
-            'en' => '100 tons/day tuna cannery, precooked loin facility, fishmeal plant, and tuna oil extraction hub.',
-            'id' => 'Pabrik pengalengan tuna berkapasitas 100 ton/hari, lini precooked loin, fishmeal, dan ekstraksi minyak tuna.',
+            'id' => 'Fasilitas pengalengan tuna berkapasitas 100 ton/hari penghasil Isabella, Frabelle, Tuna Royale, dan precooked loin.',
+            'en' => '100 tons/day tuna cannery producing Isabella, Frabelle, Tuna Royale, and precooked skipjack loin.',
         ],
     ],
     [
         'num' => '03',
         'city' => 'Semarang',
-        'region' => 'Central Java',
+        'region' => 'Jawa Tengah',
         'type' => [
-            'en' => 'Production Facility',
             'id' => 'Fasilitas Produksi',
+            'en' => 'Production Facility',
         ],
         'desc' => [
-            'en' => 'Aquaculture tilapia processing plant with 15 tons/day raw material capacity for export frozen fillets.',
-            'id' => 'Fasilitas pengolahan tilapia budidaya berkapasitas 15 ton bahan baku/hari untuk fillet tilapia beku.',
+            'id' => 'Fasilitas pengolahan fillet tilapia budidaya berkapasitas 15 ton bahan baku/hari tanpa kulit dan tanpa duri.',
+            'en' => '15 tons/day aquaculture processing plant for skinless, boneless IQF frozen tilapia fillets.',
         ],
     ],
     [
         'num' => '04',
         'city' => 'Sidoarjo',
-        'region' => 'East Java',
+        'region' => 'Jawa Timur',
         'type' => [
-            'en' => 'Production Facility',
             'id' => 'Fasilitas Produksi',
+            'en' => 'Production Facility',
         ],
         'desc' => [
-            'en' => 'Pasteurized blue swimming crabmeat plant serving Canada and United States export markets.',
-            'id' => 'Fasilitas produksi daging rajungan pasteurisasi yang melayani pasar ekspor utama Kanada dan Amerika Serikat.',
+            'id' => 'Fasilitas daging rajungan pasteurisasi pilihan bermitra langsung dengan nelayan pesisir untuk pasar ekspor.',
+            'en' => 'Pasteurized blue swimming crabmeat plant partnering directly with coastal fishermen for export markets.',
         ],
     ],
     [
@@ -68,12 +68,12 @@ return [
         'city' => 'Biak',
         'region' => 'Papua',
         'type' => [
-            'en' => 'Production Facility',
             'id' => 'Fasilitas Produksi',
+            'en' => 'Production Facility',
         ],
         'desc' => [
-            'en' => 'Eastern Indonesia marine processing and sourcing hub positioned near pristine Pacific fishing grounds.',
-            'id' => 'Pusat pengolahan dan pengadaan hasil laut di Indonesia Timur yang dekat dengan perairan Pasifik.',
+            'id' => 'Pusat pengolahan dan pengadaan hasil laut di Indonesia Timur dekat perairan tangkap Pasifik.',
+            'en' => 'Eastern Indonesia marine processing and sourcing hub positioned near Pacific fishing grounds.',
         ],
     ],
     [
@@ -81,12 +81,12 @@ return [
         'city' => 'Bali',
         'region' => 'Bali',
         'type' => [
-            'en' => 'Regional Office',
             'id' => 'Kantor Regional',
+            'en' => 'Regional Office',
         ],
         'desc' => [
-            'en' => 'Regional commercial office supporting central Indonesian hospitality, HoReCa, and trading operations.',
-            'id' => 'Kantor regional di Bali yang memperluas layanan bagi mitra perhotelan, HoReCa, dan perdagangan kawasan tengah.',
+            'id' => 'Kantor regional yang memperkuat layanan pasokan bagi mitra perhotelan, restoran, dan kafe kawasan tengah.',
+            'en' => 'Regional commercial office supporting hospitality, restaurant, and cafe partners in central Indonesia.',
         ],
     ],
 ];

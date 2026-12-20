@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Hero "Watch Company Profile" smooth scroll
+    // Hero "Tonton Profil Ulam" smooth scroll
     const watchBtn = document.getElementById('hero-watch-compro');
     if (watchBtn) {
         watchBtn.addEventListener('click', () => {
@@ -24,8 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const comproPlayer = document.getElementById('compro-preview-player');
     if (comproPlayer) {
         const chapters = JSON.parse(comproPlayer.dataset.chapters || '[]');
-        const playLabel = comproPlayer.dataset.playLabel || 'Play Preview';
-        const pauseLabel = comproPlayer.dataset.pauseLabel || 'Pause Preview';
+        const playLabel = comproPlayer.dataset.playLabel || 'Putar Pratinjau';
+        const pauseLabel = comproPlayer.dataset.pauseLabel || 'Jeda Pratinjau';
         const toggleBtn = document.getElementById('compro-play-toggle');
         const labelEl = document.getElementById('compro-play-label');
         const iconEl = document.getElementById('compro-play-icon');
@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (labelEl) labelEl.textContent = playing ? pauseLabel : playLabel;
             if (iconEl) iconEl.innerHTML = playing ? pauseSvg : playSvg;
             if (dotEl) {
-                dotEl.classList.toggle('bg-emerald-400', playing);
+                dotEl.classList.toggle('bg-aqua', playing);
                 dotEl.classList.toggle('animate-pulse', playing);
-                dotEl.classList.toggle('bg-gold-500', !playing);
+                dotEl.classList.toggle('bg-aqua-soft', !playing);
             }
             if (progressEl) progressEl.style.width = `${progress}%`;
             if (posterEl && chapters[chapterIdx]?.img) {
@@ -86,12 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 homeFilterBtns.forEach((b) => {
                     const active = b.dataset.homeFilter === selected;
-                    b.classList.toggle('bg-navy-900', active);
+                    b.classList.toggle('bg-teal-primary', active);
                     b.classList.toggle('text-white', active);
+                    b.classList.toggle('border-teal-primary', active);
+                    b.classList.toggle('hover:bg-teal-dark', active);
                     b.classList.toggle('bg-white', !active);
-                    b.classList.toggle('text-slate-600', !active);
-                    b.classList.toggle('border', !active);
-                    b.classList.toggle('border-slate-200', !active);
+                    b.classList.toggle('text-teal-dark', !active);
+                    b.classList.toggle('border-aqua', !active);
+                    b.classList.toggle('hover:bg-aqua-tint', !active);
                 });
 
                 homeProductCards.forEach((card) => {
@@ -102,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Home "Find Our Product" Channel Tabs
+    // Channel Tabs (if rendered)
     const channelBtns = document.querySelectorAll('[data-channel-tab]');
     const channelPanels = document.querySelectorAll('[data-channel-panel]');
     if (channelBtns.length && channelPanels.length) {
@@ -112,13 +114,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 channelBtns.forEach((b) => {
                     const active = b.dataset.channelTab === selected;
-                    b.classList.toggle('bg-navy-900', active);
+                    b.classList.toggle('bg-teal-primary', active);
                     b.classList.toggle('text-white', active);
+                    b.classList.toggle('border-teal-primary', active);
+                    b.classList.toggle('hover:bg-teal-dark', active);
                     b.classList.toggle('shadow-sm', active);
-                    b.classList.toggle('bg-mist', !active);
-                    b.classList.toggle('text-slate-700', !active);
-                    b.classList.toggle('border', !active);
-                    b.classList.toggle('border-slate-200/80', !active);
+                    b.classList.toggle('bg-white', !active);
+                    b.classList.toggle('text-teal-dark', !active);
+                    b.classList.toggle('border-aqua', !active);
+                    b.classList.toggle('hover:bg-aqua-tint', !active);
                 });
 
                 channelPanels.forEach((panel) => {
@@ -136,11 +140,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const card = radio.closest('label');
                 if (!card) return;
                 const active = radio.checked;
-                card.classList.toggle('border-ocean-500', active);
-                card.classList.toggle('bg-ocean-50/70', active);
+                card.classList.toggle('border-teal-primary', active);
+                card.classList.toggle('bg-aqua-tint', active);
                 card.classList.toggle('ring-1', active);
-                card.classList.toggle('ring-ocean-500', active);
-                card.classList.toggle('border-slate-200', !active);
+                card.classList.toggle('ring-teal-primary', active);
+                card.classList.toggle('border-aqua/80', !active);
+                card.classList.toggle('bg-white', !active);
             });
         };
 

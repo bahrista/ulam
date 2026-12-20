@@ -2,524 +2,372 @@
 
 /*
 |--------------------------------------------------------------------------
-| Product Catalog (8 products)
+| Product Catalog (8 products — Phase 1 Canned Tuna Heroes first)
 |--------------------------------------------------------------------------
 |
 | Static structured content (phase 1, no database). Bilingual values use
-| ['en' => ..., 'id' => ...] and are resolved with the tr() helper.
+| ['id' => ..., 'en' => ...] and are resolved with the UlamContent::tr() helper.
 |
 */
 
 return [
     [
-        'slug' => 'tuna-saku-steak',
-        'name' => 'Tuna Saku, Steak & Poke',
-        'category' => 'frozen-tuna',
-        'category_label' => [
-            'en' => 'Frozen Tuna · Export',
-            'id' => 'Tuna Beku · Ekspor',
+        'slug' => 'isabella',
+        'tier' => 'hero',
+        'name' => 'Isabella',
+        'subtitle' => [
+            'id' => 'Isabella dari Ulam · Tuna Kaleng',
+            'en' => 'Isabella by Ulam · Canned Tuna',
         ],
-        'badge' => [
-            'en' => 'Export Signature',
-            'id' => 'Unggulan Ekspor',
-        ],
-        'spec_short' => [
-            'en' => 'Handline Frozen · US & Global Export',
-            'id' => 'Handline Beku · Ekspor AS & Global',
-        ],
-        'img' => '/assets/images/Upload/saku.webp',
-        'desc' => [
-            'en' => 'Sashimi-grade frozen raw handline yellowfin tuna precision-cut into saku blocks, center-cut steaks, and poke cubes. Responsibly sourced with carbon-neutral supply chain commitment for US and international markets.',
-            'id' => 'Tuna yellowfin handline mentah beku kelas sashimi yang dipotong presisi menjadi balok saku, steak, dan kubus poke. Diperoleh secara bertanggung jawab dengan komitmen rantai pasok netral karbon untuk pasar AS dan dunia.',
-        ],
-        'specs' => [
-            [
-                'k' => [
-                    'en' => 'Species & Catch',
-                    'id' => 'Spesies & Tangkap',
-                ],
-                'v' => [
-                    'en' => 'Indonesian Handline Yellowfin Tuna',
-                    'id' => 'Yellowfin Tuna Handline Indonesia',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Cut Formats',
-                    'id' => 'Format Potongan',
-                ],
-                'v' => [
-                    'en' => 'Saku Blocks, Center-Cut Steaks, Poke Cubes',
-                    'id' => 'Saku, Steak, Poke Cubes',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Target Markets',
-                    'id' => 'Target Pasar',
-                ],
-                'v' => [
-                    'en' => 'United States, Japan, Europe, Premium HoReCa',
-                    'id' => 'Amerika Serikat, Jepang, Eropa, HoReCa Premium',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Certifications',
-                    'id' => 'Sertifikasi',
-                ],
-                'v' => [
-                    'en' => 'BRCGS, HACCP, MSC / IPNLF aligned, Dolphin Safe',
-                    'id' => 'BRCGS, HACCP, Selaras MSC / IPNLF, Dolphin Safe',
-                ],
-            ],
-        ],
-    ],
-    [
-        'slug' => 'fillet-tilapia',
-        'name' => 'Frozen Tilapia Fillet',
-        'category' => 'tilapia',
-        'category_label' => [
-            'en' => 'Aquaculture · Export & Retail',
-            'id' => 'Budidaya · Ekspor & Ritel',
-        ],
-        'badge' => [
-            'en' => '15 Tons/Day Plant',
-            'id' => 'Kapasitas 15 Ton/Hari',
-        ],
-        'spec_short' => [
-            'en' => 'Skinless Boneless IQF · Semarang',
-            'id' => 'Tanpa Kulit & Duri IQF · Semarang',
-        ],
-        'img' => '/assets/images/Article/fillet.webp',
-        'desc' => [
-            'en' => 'Clean-tasting, firm-textured aquaculture tilapia fillets processed at our Semarang facility. Ideal for international retail packs, private label buyers, and high-volume food service kitchens.',
-            'id' => 'Fillet tilapia budidaya bertekstur lembut dan rasa bersih yang diolah di fasilitas modern Semarang. Ideal untuk kemasan ritel internasional, private label, maupun dapur food service.',
-        ],
-        'specs' => [
-            [
-                'k' => [
-                    'en' => 'Processing Capacity',
-                    'id' => 'Kapasitas Produksi',
-                ],
-                'v' => [
-                    'en' => '15 Tons Raw Material / Day (Semarang)',
-                    'id' => '15 Ton Bahan Baku / Hari (Semarang)',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Product Form',
-                    'id' => 'Bentuk Produk',
-                ],
-                'v' => [
-                    'en' => 'Skinless, Boneless IQF Frozen Fillets',
-                    'id' => 'Fillet Beku IQF Tanpa Kulit & Tanpa Duri',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Applications',
-                    'id' => 'Aplikasi',
-                ],
-                'v' => [
-                    'en' => 'Export Retail, Private Label, HoReCa',
-                    'id' => 'Ekspor Ritel, Private Label, HoReCa',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Quality Assurance',
-                    'id' => 'Jaminan Mutu',
-                ],
-                'v' => [
-                    'en' => 'HACCP, Halal, Full Cold-Chain Traceability',
-                    'id' => 'HACCP, Halal, Ketertelusuran Rantai Dingin',
-                ],
-            ],
-        ],
-    ],
-    [
-        'slug' => 'blue-swimming-crabmeat',
-        'name' => 'Blue Swimming Crabmeat',
-        'category' => 'crabmeat',
-        'category_label' => [
-            'en' => 'Crabmeat · North America Export',
-            'id' => 'Rajungan · Ekspor Amerika Utara',
-        ],
-        'badge' => [
-            'en' => 'Canada & USA Export',
-            'id' => 'Ekspor Kanada & AS',
-        ],
-        'spec_short' => [
-            'en' => 'Pasteurized Export Grade · Sidoarjo',
-            'id' => 'Pasteurisasi Kelas Ekspor · Sidoarjo',
-        ],
-        'img' => '/assets/images/Article/crab.webp',
-        'desc' => [
-            'en' => 'Superior-quality blue swimming crabmeat sourced directly from local Indonesian coastal communities and processed in Sidoarjo, East Java to meet stringent Canadian and US food safety standards.',
-            'id' => 'Daging rajungan kualitas unggul yang bersumber langsung dari komunitas nelayan lokal Indonesia dan diolah di Sidoarjo, Jawa Timur sesuai standar ketat pasar Kanada dan AS.',
-        ],
-        'specs' => [
-            [
-                'k' => [
-                    'en' => 'Origin & Plant',
-                    'id' => 'Asal & Fasilitas',
-                ],
-                'v' => [
-                    'en' => 'Sidoarjo, East Java (Direct Coastal Sourcing)',
-                    'id' => 'Sidoarjo, Jawa Timur (Pengadaan Nelayan Lokal)',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Primary Markets',
-                    'id' => 'Pasar Utama',
-                ],
-                'v' => [
-                    'en' => 'Canada & United States',
-                    'id' => 'Kanada & Amerika Serikat',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Product Type',
-                    'id' => 'Jenis Produk',
-                ],
-                'v' => [
-                    'en' => 'Pasteurized Blue Swimming Crabmeat',
-                    'id' => 'Daging Rajungan Pasteurisasi',
-                ],
-            ],
-            [
-                'k' => [
-                    'en' => 'Food Safety',
-                    'id' => 'Keamanan Pangan',
-                ],
-                'v' => [
-                    'en' => 'Export HACCP & Strict Shell-Free QC',
-                    'id' => 'HACCP Ekspor & QC Ketat Bebas Cangkang',
-                ],
-            ],
-        ],
-    ],
-    [
-        'slug' => 'tuna-royale',
-        'name' => 'Tuna Royale',
         'category' => 'canned-tuna',
         'category_label' => [
-            'en' => 'Canned Tuna · Premium Retail',
-            'id' => 'Tuna Kaleng · Ritel Premium',
+            'id' => 'Tuna Kaleng · Cita Rasa Lokal',
+            'en' => 'Canned Tuna · Local Flavor',
         ],
         'badge' => [
-            'en' => '2026 Premium Launch',
-            'id' => 'Peluncuran Premium 2026',
+            'id' => '★ Cita Rasa Lokal',
+            'en' => '★ Local Flavor Hero',
         ],
         'spec_short' => [
-            'en' => '307 Can · 180g · 3 Succulent Variants',
-            'id' => 'Kaleng 307 · 180g · 3 Varian Pilihan',
+            'id' => 'Kaleng 307 · 180g · 4 Varian Rasa Indonesia',
+            'en' => '307 Can · 180g · 4 Indonesian Flavors',
         ],
-        'img' => '/assets/images/Product/royale.webp',
+        'img' => '/assets/images/Product/isabella.webp',
         'desc' => [
-            'en' => 'Our flagship premium canned tuna line crafted with 70% real tuna chunks to appeal to both international and Indonesian palates. Available in Sunflower Oil, Brine, and Chili in Sunflower Oil.',
-            'id' => 'Lini tuna kaleng premium terbaru kami dengan 70% potongan daging tuna asli yang memadukan cita rasa internasional dan lokal. Hadir dalam varian Sunflower Oil, Brine, dan Chili in Sunflower Oil.',
+            'id' => 'Isabella dari Ulam adalah andalan harian Ulamara yang praktis dan cocok di lidah Keluarga Indonesia. Tersedia dalam varian Sambal Goreng, Saus Woku, Cabe dalam Minyak, dan Minyak Nabati—tinggal buka, tumis sebentar, langsung jadi lauk favorit Si Kecil.',
+            'en' => 'Isabella by Ulam is an everyday pantry hero crafted for Indonesian family palates. Available in Sambal Goreng, Saus Woku, Chili in Oil, and Vegetable Oil—ready to heat, toss, or serve in minutes.',
         ],
         'specs' => [
             [
-                'k' => [
-                    'en' => 'Packaging Format',
-                    'id' => 'Format Kemasan',
-                ],
-                'v' => [
-                    'en' => '307 Can · Net Weight 180g (Retail)',
-                    'id' => 'Kaleng 307 · Berat Bersih 180g (Ritel)',
-                ],
+                'k' => ['id' => 'Format Kemasan', 'en' => 'Packaging Format'],
+                'v' => ['id' => 'Kaleng 307 · Berat Bersih 180g (Ritel)', 'en' => '307 Can · Net Weight 180g (Retail)'],
             ],
             [
-                'k' => [
-                    'en' => 'Variants',
-                    'id' => 'Varian Rasa',
-                ],
-                'v' => [
-                    'en' => 'Chunks in Sunflower Oil, in Brine, with Chili in Sunflower Oil',
-                    'id' => 'Chunks in Sunflower Oil, in Brine, with Chili in Sunflower Oil',
-                ],
+                'k' => ['id' => '4 Varian Rasa', 'en' => '4 Flavors'],
+                'v' => ['id' => 'Sambal Goreng, Saus Woku, Cabe dalam Minyak, Minyak Nabati', 'en' => 'Sambal Goreng, Saus Woku, Chili in Oil, Vegetable Oil'],
             ],
             [
-                'k' => [
-                    'en' => 'Key Advantage',
-                    'id' => 'Keunggulan Utama',
-                ],
-                'v' => [
-                    'en' => 'Made with 70% Real Tuna, Certified & Fully Traceable',
-                    'id' => 'Dibuat dengan 70% Tuna Asli, Tersertifikasi & Tertelusur',
-                ],
+                'k' => ['id' => 'Cocok Untuk', 'en' => 'Best For'],
+                'v' => ['id' => 'Lauk harian praktis, nasi goreng, isian roti & bekal Si Kecil', 'en' => 'Quick daily meals, fried rice, sandwiches & kids’ lunchboxes'],
             ],
             [
-                'k' => [
-                    'en' => 'OEM / Export',
-                    'id' => 'OEM / Ekspor',
-                ],
-                'v' => [
-                    'en' => 'Available for Private Label & International Distribution',
-                    'id' => 'Tersedia untuk Private Label & Distribusi Internasional',
-                ],
+                'k' => ['id' => 'Tempat Beli', 'en' => 'Where to Buy'],
+                'v' => ['id' => 'Alfamart, Indomaret, Supermarket & Ulam Official Store', 'en' => 'Alfamart, Indomaret, Supermarkets & Ulam Official Store'],
             ],
         ],
     ],
     [
         'slug' => 'frabelle',
-        'name' => 'Frabelle Canned Tuna',
+        'tier' => 'hero',
+        'name' => 'Frabelle',
+        'subtitle' => [
+            'id' => 'Frabelle dari Ulam · Tuna Kaleng',
+            'en' => 'Frabelle by Ulam · Canned Tuna',
+        ],
         'category' => 'canned-tuna',
         'category_label' => [
-            'en' => 'Canned Tuna · Retail',
-            'id' => 'Tuna Kaleng · Ritel',
+            'id' => 'Tuna Kaleng · Ekonomis & Gurih',
+            'en' => 'Canned Tuna · Value & Savory',
         ],
         'badge' => [
-            'en' => 'Real Tuna Chunks',
-            'id' => 'Potongan Tuna Asli',
+            'id' => 'BPOM & Halal',
+            'en' => 'BPOM & Halal',
         ],
         'spec_short' => [
-            'en' => '307 Can · 180g · Export Quality',
-            'id' => 'Kaleng 307 · 180g · Kualitas Ekspor',
+            'id' => 'Kaleng 307 · 180g · Potongan Tuna Asli',
+            'en' => '307 Can · 180g · Real Tuna Chunks',
         ],
         'img' => '/assets/images/Product/frabelle.webp',
         'desc' => [
-            'en' => 'Original export-quality canned tuna with generous real tuna chunks and rich natural flavor suited for both international and Indonesian culinary preferences.',
-            'id' => 'Tuna kaleng berkualitas ekspor dengan potongan daging tuna asli dan cita rasa gurih autentik yang cocok untuk selera internasional maupun Indonesia.',
+            'id' => 'Frabelle dari Ulam menghadirkan potongan ikan tuna dalam minyak yang gurih, ekonomis, dan serbaguna untuk aneka resep harian Ulamara. Terdaftar BPOM dan tersertifikasi Halal sehingga tenang disajikan untuk seluruh Keluarga Indonesia.',
+            'en' => 'Frabelle by Ulam brings savory, budget-friendly real tuna chunks in oil—versatile for everyday cooking, BPOM-registered, and Halal-certified for peace of mind.',
         ],
         'specs' => [
             [
-                'k' => [
-                    'en' => 'Packaging Format',
-                    'id' => 'Format Kemasan',
-                ],
-                'v' => [
-                    'en' => '307 Can · Net Weight 180g',
-                    'id' => 'Kaleng 307 · Berat Bersih 180g',
-                ],
+                'k' => ['id' => 'Format Kemasan', 'en' => 'Packaging Format'],
+                'v' => ['id' => 'Kaleng 307 · Berat Bersih 180g', 'en' => '307 Can · Net Weight 180g'],
             ],
             [
-                'k' => [
-                    'en' => 'Texture',
-                    'id' => 'Tekstur',
-                ],
-                'v' => [
-                    'en' => 'Real Tuna Chunks, Rich Natural Flavor',
-                    'id' => 'Potongan Tuna Asli, Rasa Kaya & Gurih',
-                ],
+                'k' => ['id' => 'Tekstur & Rasa', 'en' => 'Texture & Taste'],
+                'v' => ['id' => 'Potongan Tuna Asli dalam Minyak, Gurih Alami', 'en' => 'Real Tuna Chunks in Oil, Rich Natural Flavor'],
             ],
             [
-                'k' => [
-                    'en' => 'Processing Facility',
-                    'id' => 'Fasilitas Pengolahan',
-                ],
-                'v' => [
-                    'en' => 'Bitung Facility, North Sulawesi',
-                    'id' => 'Fasilitas Bitung, Sulawesi Utara',
-                ],
+                'k' => ['id' => 'Fasilitas Pengolahan', 'en' => 'Processing Facility'],
+                'v' => ['id' => 'Fasilitas Pengalengan Bitung, Sulawesi Utara', 'en' => 'Bitung Canning Facility, North Sulawesi'],
             ],
             [
-                'k' => [
-                    'en' => 'Standards',
-                    'id' => 'Standar',
-                ],
-                'v' => [
-                    'en' => 'BRCGS, HACCP, Halal, Kosher, Dolphin Safe',
-                    'id' => 'BRCGS, HACCP, Halal, Kosher, Dolphin Safe',
-                ],
+                'k' => ['id' => 'Sertifikasi & Jaminan', 'en' => 'Certifications'],
+                'v' => ['id' => 'BPOM, Halal, HACCP, BRC Food, Dolphin Safe', 'en' => 'BPOM, Halal, HACCP, BRC Food, Dolphin Safe'],
             ],
         ],
     ],
     [
-        'slug' => 'isabella',
-        'name' => 'Isabella Canned Tuna',
+        'slug' => 'tuna-royale',
+        'tier' => 'hero',
+        'name' => 'Tuna Royale',
+        'subtitle' => [
+            'id' => 'Tuna Royale dari Ulam · Tuna Kaleng Premium',
+            'en' => 'Tuna Royale by Ulam · Premium Canned Tuna',
+        ],
         'category' => 'canned-tuna',
         'category_label' => [
-            'en' => 'Canned Tuna · Best Seller',
-            'id' => 'Tuna Kaleng · Terlaris',
+            'id' => 'Tuna Kaleng · 70% Tuna Asli',
+            'en' => 'Canned Tuna · 70% Real Tuna',
         ],
         'badge' => [
-            'en' => 'Best Selling Brand',
-            'id' => 'Merek Terlaris',
+            'id' => '★ 70% Tuna Asli · BRC Food',
+            'en' => '★ 70% Real Tuna · BRC Food',
         ],
         'spec_short' => [
-            'en' => '307 Can · 180g · 4 Authentic Flavors',
-            'id' => 'Kaleng 307 · 180g · 4 Varian Rasa',
+            'id' => 'Kaleng 307 · 180g · Sunflower Oil, Brine, Chili',
+            'en' => '307 Can · 180g · Sunflower Oil, Brine, Chili',
         ],
-        'img' => '/assets/images/Product/isabella.webp',
+        'img' => '/assets/images/Product/royale.webp',
         'desc' => [
-            'en' => 'Our best-selling everyday canned tuna combining accessible value with rich flavors tailored to Indonesian homes: Sambal Goreng, Saus Woku, in Oil, and with Chili in Oil.',
-            'id' => 'Produk tuna kaleng terlaris dengan harga terjangkau dan cita rasa kaya sesuai selera keluarga Indonesia: Sambal Goreng, Saus Woku, in Oil, dan with Chili in Oil.',
+            'id' => 'Tuna Royale dari Ulam dibuat dengan 70% potongan daging tuna asli yang lembut dan padat protein—pintu masuk praktis untuk menikmati tuna berstandar BRC Food di rumah. Tersedia dalam varian Sunflower Oil, Brine, dan Chili in Sunflower Oil.',
+            'en' => 'Tuna Royale by Ulam features 70% real tuna chunks crafted for BRC Food-grade quality at home. Available in Sunflower Oil, Brine, and Chili in Sunflower Oil.',
         ],
         'specs' => [
             [
-                'k' => [
-                    'en' => 'Packaging Format',
-                    'id' => 'Format Kemasan',
-                ],
-                'v' => [
-                    'en' => '307 Can · Net Weight 180g (Retail)',
-                    'id' => 'Kaleng 307 · Berat Bersih 180g (Ritel)',
-                ],
+                'k' => ['id' => 'Format Kemasan', 'en' => 'Packaging Format'],
+                'v' => ['id' => 'Kaleng 307 · Berat Bersih 180g', 'en' => '307 Can · Net Weight 180g'],
             ],
             [
-                'k' => [
-                    'en' => '4 Flavors',
-                    'id' => '4 Varian Rasa',
-                ],
-                'v' => [
-                    'en' => 'Sambal Goreng, Saus Woku, Flakes in Oil, Chili in Oil',
-                    'id' => 'Sambal Goreng, Saus Woku, Flakes in Oil, Chili in Oil',
-                ],
+                'k' => ['id' => 'Varian Pilihan', 'en' => 'Variants'],
+                'v' => ['id' => 'Sunflower Oil, Brine, Chili in Sunflower Oil', 'en' => 'Sunflower Oil, Brine, Chili in Sunflower Oil'],
             ],
             [
-                'k' => [
-                    'en' => 'Usage',
-                    'id' => 'Penyajian',
-                ],
-                'v' => [
-                    'en' => 'Ready-to-eat or quick family cooking',
-                    'id' => 'Siap santap atau praktis dimasak aneka menu',
-                ],
+                'k' => ['id' => 'Keunggulan Utama', 'en' => 'Key Advantage'],
+                'v' => ['id' => '70% Daging Tuna Asli, Tersertifikasi BRC Food & Tertelusur', 'en' => '70% Real Tuna Chunks, BRC Food Certified & Traceable'],
             ],
             [
-                'k' => [
-                    'en' => 'Availability',
-                    'id' => 'Ketersediaan',
-                ],
-                'v' => [
-                    'en' => 'Modern Retail, General Trade & Official Marketplaces',
-                    'id' => 'Ritel Modern, General Trade & Toko Resmi Online',
-                ],
+                'k' => ['id' => 'Pilihan Kemitraan', 'en' => 'Partnership'],
+                'v' => ['id' => 'Tersedia untuk Ritel, HoReCa & Private Label', 'en' => 'Available for Retail, HoReCa & Private Label'],
+            ],
+        ],
+    ],
+    [
+        'slug' => 'fillet-tilapia',
+        'tier' => 'portfolio',
+        'name' => 'Fillet Tilapia',
+        'subtitle' => [
+            'id' => 'Fillet Tilapia dari Ulam · Portofolio Beku',
+            'en' => 'Tilapia Fillet by Ulam · Frozen Portfolio',
+        ],
+        'category' => 'tilapia',
+        'category_label' => [
+            'id' => 'Portofolio · Fillet Tilapia',
+            'en' => 'Portfolio · Tilapia Fillet',
+        ],
+        'badge' => [
+            'id' => 'Tanpa Kulit & Duri',
+            'en' => 'Skinless & Boneless',
+        ],
+        'spec_short' => [
+            'id' => 'IQF Beku · Fasilitas Semarang (15 Ton/Hari)',
+            'en' => 'IQF Frozen · Semarang Facility (15 Tons/Day)',
+        ],
+        'img' => '/assets/images/Article/fillet.webp',
+        'desc' => [
+            'id' => 'Fillet tilapia budidaya tanpa kulit dan tanpa duri dari fasilitas Ulam di Semarang. Daging lembut, rasa bersih, dan aman untuk menu protein harian Si Kecil maupun kebutuhan dapur HoReCa.',
+            'en' => 'Clean-tasting, skinless and boneless aquaculture tilapia fillets processed at our Semarang facility. Ideal for family kitchens, kids’ meals, and HoReCa supply.',
+        ],
+        'specs' => [
+            [
+                'k' => ['id' => 'Kapasitas Produksi', 'en' => 'Processing Capacity'],
+                'v' => ['id' => '15 Ton Bahan Baku / Hari (Semarang)', 'en' => '15 Tons Raw Material / Day (Semarang)'],
+            ],
+            [
+                'k' => ['id' => 'Bentuk Produk', 'en' => 'Product Form'],
+                'v' => ['id' => 'Fillet Beku IQF Tanpa Kulit & Tanpa Duri', 'en' => 'Skinless, Boneless IQF Frozen Fillets'],
+            ],
+            [
+                'k' => ['id' => 'Aplikasi', 'en' => 'Applications'],
+                'v' => ['id' => 'Menu Keluarga, HoReCa, Ekspor & Private Label', 'en' => 'Family Meals, HoReCa, Export & Private Label'],
+            ],
+            [
+                'k' => ['id' => 'Jaminan Mutu', 'en' => 'Quality Assurance'],
+                'v' => ['id' => 'HACCP, Halal & Rantai Dingin Tertelusur', 'en' => 'HACCP, Halal & Full Cold-Chain Traceability'],
+            ],
+        ],
+    ],
+    [
+        'slug' => 'tuna-saku-steak',
+        'tier' => 'portfolio',
+        'name' => 'Tuna Saku, Steak & Poke',
+        'subtitle' => [
+            'id' => 'Tuna Beku dari Ulam · Portofolio Premium',
+            'en' => 'Frozen Tuna by Ulam · Premium Portfolio',
+        ],
+        'category' => 'frozen-tuna',
+        'category_label' => [
+            'id' => 'Portofolio · Tuna Beku',
+            'en' => 'Portfolio · Frozen Tuna',
+        ],
+        'badge' => [
+            'id' => 'Kualitas Ekspor',
+            'en' => 'Export Grade',
+        ],
+        'spec_short' => [
+            'id' => 'Yellowfin Handline · Saku, Steak & Poke',
+            'en' => 'Handline Yellowfin · Saku, Steak & Poke',
+        ],
+        'img' => '/assets/images/Upload/saku.webp',
+        'desc' => [
+            'id' => 'Potongan tuna yellowfin handline beku berstandar ekspor—hadir dalam format saku, center-cut steak, dan poke cubes untuk kreasi kuliner di rumah maupun dapur restoran dan hotel.',
+            'en' => 'Sashimi-grade frozen raw handline yellowfin tuna cut into saku blocks, center-cut steaks, and poke cubes for creative home kitchens and HoReCa partners.',
+        ],
+        'specs' => [
+            [
+                'k' => ['id' => 'Spesies & Tangkap', 'en' => 'Species & Catch'],
+                'v' => ['id' => 'Yellowfin Tuna Handline Indonesia', 'en' => 'Indonesian Handline Yellowfin Tuna'],
+            ],
+            [
+                'k' => ['id' => 'Format Potongan', 'en' => 'Cut Formats'],
+                'v' => ['id' => 'Saku, Steak, Poke Cubes', 'en' => 'Saku Blocks, Center-Cut Steaks, Poke Cubes'],
+            ],
+            [
+                'k' => ['id' => 'Target Pasar', 'en' => 'Target Markets'],
+                'v' => ['id' => 'HoReCa Indonesia, Amerika Serikat, Jepang, Eropa', 'en' => 'Indonesian HoReCa, US, Japan, Europe'],
+            ],
+            [
+                'k' => ['id' => 'Sertifikasi', 'en' => 'Certifications'],
+                'v' => ['id' => 'BRCGS, HACCP, Selaras MSC / IPNLF, Dolphin Safe', 'en' => 'BRCGS, HACCP, MSC / IPNLF Aligned, Dolphin Safe'],
+            ],
+        ],
+    ],
+    [
+        'slug' => 'blue-swimming-crabmeat',
+        'tier' => 'portfolio',
+        'name' => 'Daging Rajungan',
+        'subtitle' => [
+            'id' => 'Daging Rajungan dari Ulam · Portofolio Laut',
+            'en' => 'Blue Swimming Crabmeat by Ulam',
+        ],
+        'category' => 'crabmeat',
+        'category_label' => [
+            'id' => 'Portofolio · Rajungan & Hasil Laut',
+            'en' => 'Portfolio · Crabmeat & Seafood',
+        ],
+        'badge' => [
+            'id' => 'Pasteurisasi Ekspor',
+            'en' => 'Export Pasteurized',
+        ],
+        'spec_short' => [
+            'id' => 'Blue Swimming Crabmeat · Sidoarjo',
+            'en' => 'Blue Swimming Crabmeat · Sidoarjo',
+        ],
+        'img' => '/assets/images/Article/crab.webp',
+        'desc' => [
+            'id' => 'Daging rajungan pilihan yang bersumber langsung dari komunitas nelayan pesisir Indonesia dan diolah higienis di fasilitas Ulam Sidoarjo untuk memenuhi standar ekspor Kanada & Amerika Serikat.',
+            'en' => 'Superior-quality blue swimming crabmeat sourced from coastal fishing communities and processed in Sidoarjo to meet Canadian and US food safety standards.',
+        ],
+        'specs' => [
+            [
+                'k' => ['id' => 'Asal & Fasilitas', 'en' => 'Origin & Plant'],
+                'v' => ['id' => 'Sidoarjo, Jawa Timur (Nelayan Lokal)', 'en' => 'Sidoarjo, East Java (Coastal Sourcing)'],
+            ],
+            [
+                'k' => ['id' => 'Pasar Utama', 'en' => 'Primary Markets'],
+                'v' => ['id' => 'Kanada, Amerika Serikat & HoReCa Premium', 'en' => 'Canada, United States & Premium HoReCa'],
+            ],
+            [
+                'k' => ['id' => 'Jenis Produk', 'en' => 'Product Type'],
+                'v' => ['id' => 'Daging Rajungan Pasteurisasi', 'en' => 'Pasteurized Blue Swimming Crabmeat'],
+            ],
+            [
+                'k' => ['id' => 'Keamanan Pangan', 'en' => 'Food Safety'],
+                'v' => ['id' => 'HACCP Ekspor & QC Ketat Bebas Cangkang', 'en' => 'Export HACCP & Strict Shell-Free QC'],
             ],
         ],
     ],
     [
         'slug' => 'pantai-manado',
+        'tier' => 'portfolio',
         'name' => 'Pantai Manado Food Service',
+        'subtitle' => [
+            'id' => 'Pantai Manado dari Ulam · Food Service',
+            'en' => 'Pantai Manado by Ulam · Food Service',
+        ],
         'category' => 'food-service',
         'category_label' => [
-            'en' => 'Food Service & Regional Retail',
-            'id' => 'Food Service & Ritel',
+            'id' => 'Portofolio · Food Service',
+            'en' => 'Portfolio · Food Service',
         ],
         'badge' => [
+            'id' => 'Kemasan Besar 1,7kg',
             'en' => 'Food Service 1.7kg',
-            'id' => 'Food Service 1,7kg',
         ],
         'spec_short' => [
-            'en' => '603 Can (1,705g) & 307 Can (180g)',
             'id' => 'Kaleng 603 (1.705g) & 307 (180g)',
+            'en' => '603 Can (1,705g) & 307 Can (180g)',
         ],
         'img' => '/assets/images/Product/pantai.webp',
         'desc' => [
-            'en' => 'Engineered for commercial kitchens, cafes, bakeries, and catering in high-efficiency 603 cans (1,705g)—plus a beloved 307 retail line celebrating authentic Manado flavors.',
-            'id' => 'Dirancang efisien untuk dapur komersial, kafe, bakery, dan katering dalam kemasan kaleng besar 603 (1.705g)—serta varian ritel 307 bercita rasa khas Manado.',
+            'id' => 'Dirancang efisien untuk dapur kafe, bakery, katering, dan restoran dalam kemasan kaleng besar 603 (1.705g)—plus varian ritel 307 bercita rasa khas Manado untuk Keluarga Indonesia.',
+            'en' => 'Engineered for cafes, bakeries, catering, and commercial kitchens in high-efficiency 603 cans (1,705g)—plus a 307 retail line celebrating authentic Manado flavors.',
         ],
         'specs' => [
             [
-                'k' => [
-                    'en' => 'Food Service Size',
-                    'id' => 'Ukuran Food Service',
-                ],
-                'v' => [
-                    'en' => '603 Can · Net Weight 1,705g (Chunk in Oil / Flakes in Oil)',
-                    'id' => 'Kaleng 603 · Berat Bersih 1.705g (Chunk / Flakes in Oil)',
-                ],
+                'k' => ['id' => 'Ukuran Food Service', 'en' => 'Food Service Size'],
+                'v' => ['id' => 'Kaleng 603 · Berat Bersih 1.705g (Chunk / Flakes in Oil)', 'en' => '603 Can · Net Weight 1,705g (Chunk / Flakes in Oil)'],
             ],
             [
-                'k' => [
-                    'en' => 'Retail Size',
-                    'id' => 'Ukuran Ritel',
-                ],
-                'v' => [
-                    'en' => '307 Can · 180g (Sambal Goreng, Saus Woku, Oil, Chili)',
-                    'id' => 'Kaleng 307 · 180g (Sambal Goreng, Woku, Oil, Chili)',
-                ],
+                'k' => ['id' => 'Ukuran Ritel', 'en' => 'Retail Size'],
+                'v' => ['id' => 'Kaleng 307 · 180g (Sambal Goreng, Woku, Oil, Chili)', 'en' => '307 Can · 180g (Sambal Goreng, Woku, Oil, Chili)'],
             ],
             [
-                'k' => [
-                    'en' => 'Ideal For',
-                    'id' => 'Ideal Untuk',
-                ],
-                'v' => [
-                    'en' => 'Hotels, Cafes, Catering, Commercial Bakeries',
-                    'id' => 'Hotel, Kafe, Katering, Bakery Komersial',
-                ],
+                'k' => ['id' => 'Ideal Untuk', 'en' => 'Ideal For'],
+                'v' => ['id' => 'Hotel, Kafe, Katering, Bakery Komersial', 'en' => 'Hotels, Cafes, Catering, Commercial Bakeries'],
             ],
             [
-                'k' => [
-                    'en' => 'Private Label',
-                    'id' => 'Private Label',
-                ],
-                'v' => [
-                    'en' => 'Custom 211 / 307 / 603 food service specs available',
-                    'id' => 'Tersedia spesifikasi custom 211 / 307 / 603',
-                ],
+                'k' => ['id' => 'Private Label', 'en' => 'Private Label'],
+                'v' => ['id' => 'Tersedia spesifikasi custom 211 / 307 / 603', 'en' => 'Custom 211 / 307 / 603 food service specs available'],
             ],
         ],
     ],
     [
         'slug' => 'pilihan-seafood-nusantara',
-        'name' => 'Archipelago Seafood Selection',
+        'tier' => 'portfolio',
+        'name' => 'Pilihan Hasil Laut Nusantara',
+        'subtitle' => [
+            'id' => 'Hasil Laut Pilihan dari Ulam',
+            'en' => 'Archipelago Seafood Selection by Ulam',
+        ],
         'category' => 'seafood-trading',
         'category_label' => [
-            'en' => 'Seafood Trading · Multi-City',
-            'id' => 'Perdagangan Seafood · Multi-Kota',
+            'id' => 'Portofolio · Hasil Laut',
+            'en' => 'Portfolio · Seafood Trading',
         ],
         'badge' => [
-            'en' => 'Fresh & Frozen',
             'id' => 'Segar & Beku',
+            'en' => 'Fresh & Frozen',
         ],
         'spec_short' => [
-            'en' => 'Crab · Lobster · Octopus · Marine Fish',
             'id' => 'Kepiting · Lobster · Gurita · Ikan Laut',
+            'en' => 'Crab · Lobster · Octopus · Marine Fish',
         ],
         'img' => '/assets/images/Upload/seafood.webp',
         'desc' => [
-            'en' => 'Curated marine commodities sourced across the Indonesian archipelago—including fresh crab, lobster, octopus, and whole pelagic fish—delivered via Ulam’s multi-city trading network.',
-            'id' => 'Pilihan komoditas laut segar dan beku dari seluruh kepulauan Indonesia—meliputi kepiting, lobster, gurita, dan ikan laut—melalui jaringan distribusi multi-kota Ulam.',
+            'id' => 'Ragam hasil laut segar dan beku dari perairan Indonesia—meliputi kepiting, lobster, gurita, dan ikan pilihan—didistribusikan melalui jaringan rantai dingin multi-kota Ulam.',
+            'en' => 'Curated fresh and frozen marine commodities across the Indonesian archipelago—crab, lobster, octopus, and pelagic fish—delivered via Ulam’s cold-chain network.',
         ],
         'specs' => [
             [
-                'k' => [
-                    'en' => 'Core Commodities',
-                    'id' => 'Komoditas Utama',
-                ],
-                'v' => [
-                    'en' => 'Crab, Lobster, Octopus, Selected Archipelago Fish',
-                    'id' => 'Kepiting, Lobster, Gurita, Ikan Pilihan Nusantara',
-                ],
+                'k' => ['id' => 'Komoditas Utama', 'en' => 'Core Commodities'],
+                'v' => ['id' => 'Kepiting, Lobster, Gurita, Ikan Pilihan Nusantara', 'en' => 'Crab, Lobster, Octopus, Selected Archipelago Fish'],
             ],
             [
-                'k' => [
-                    'en' => 'Sourcing Scope',
-                    'id' => 'Jangkauan Pengadaan',
-                ],
-                'v' => [
-                    'en' => 'Ulam Nationwide Archipelago Network',
-                    'id' => 'Jaringan Perairan Nusantara Ulam',
-                ],
+                'k' => ['id' => 'Jangkauan Pengadaan', 'en' => 'Sourcing Scope'],
+                'v' => ['id' => 'Jaringan Perairan Nusantara Ulam', 'en' => 'Ulam Nationwide Archipelago Network'],
             ],
             [
-                'k' => [
-                    'en' => 'Target Buyers',
-                    'id' => 'Target Pembeli',
-                ],
-                'v' => [
-                    'en' => 'Hotels, Fine Dining, Seafood Retailers, Wholesalers',
-                    'id' => 'Hotel, Restoran, Peritel Seafood, Grosir',
-                ],
+                'k' => ['id' => 'Target Pembeli', 'en' => 'Target Buyers'],
+                'v' => ['id' => 'Hotel, Restoran, Peritel Seafood, Grosir', 'en' => 'Hotels, Restaurants, Seafood Retailers, Wholesalers'],
             ],
             [
-                'k' => [
-                    'en' => 'Delivery',
-                    'id' => 'Pengiriman',
-                ],
-                'v' => [
-                    'en' => 'Multi-City Indonesian Cold-Chain Network',
-                    'id' => 'Jaringan Rantai Dingin Multi-Kota Indonesia',
-                ],
+                'k' => ['id' => 'Pengiriman', 'en' => 'Delivery'],
+                'v' => ['id' => 'Jaringan Rantai Dingin Multi-Kota Indonesia', 'en' => 'Multi-City Indonesian Cold-Chain Network'],
             ],
         ],
     ],

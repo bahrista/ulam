@@ -11,10 +11,18 @@ class PublicFrontendTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('ULAM · PROTEIN PERAIRAN NUSANTARA')
-            ->assertSee('VIDEO COMPANY PROFILE RESMI')
-            ->assertSee('PESAN DIREKTUR UTAMA')
-            ->assertSee('info@ulam.id')
+            ->assertSee('PROTEIN PERAIRAN NUSANTARA')
+            ->assertSee('Isabella')
+            ->assertSee('Frabelle')
+            ->assertSee('Tuna Royale')
+            ->assertSee('Alfamart')
+            ->assertSee('Indomaret')
+            ->assertSee('DAPUR ULAM')
+            ->assertSee('CERITA ULAMARA')
+            ->assertSee('@proteindariulam')
+            ->assertSee('#ProteinPerairanNusantara')
+            ->assertSee('ulam.co.id')
+            ->assertSee('info@ulam.co.id')
             ->assertSee('/assets/images/Certifications/msc.png')
             ->assertSee('/assets/images/Certifications/proper.png')
             ->assertDontSee('/business-line');
@@ -22,17 +30,19 @@ class PublicFrontendTest extends TestCase
         $this->get('/about')
             ->assertOk()
             ->assertSee('TENTANG ULAM')
+            ->assertSee('Beragam Produk. Satu Identitas.')
             ->assertDontSee('/business-line');
 
         $this->get('/products')
             ->assertOk()
-            ->assertSee('Produk Perikanan Bersertifikat untuk Setiap Segmen')
+            ->assertSee('Protein Perairan Nusantara untuk Setiap Dapur')
+            ->assertSee('Fokus Utama · Tuna Kaleng Praktis')
             ->assertDontSee('/business-line');
 
         $this->get('/products?category=canned-tuna')->assertOk()->assertSee('Tuna Royale');
-        $this->get('/insight/sustainability')->assertOk()->assertSee('AKSI KEBERLANJUTAN');
+        $this->get('/insight/sustainability')->assertOk()->assertSee('JAGA BIRU ULAM');
         $this->get('/insight/recipe')->assertOk()->assertSee('Nasi Goreng Tuna Ulam');
-        $this->get('/insight/article')->assertOk()->assertSee('Mengenal Rantai Nilai Perikanan Terintegrasi Ulam');
+        $this->get('/insight/article')->assertOk()->assertSee('Beragam Produk, Satu Identitas');
 
         $this->get('/partner')
             ->assertOk()
@@ -106,7 +116,7 @@ class PublicFrontendTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('ULAM · PROTEIN PERAIRAN NUSANTARA');
+            ->assertSee('Protein Perairan Nusantara, Praktis di Dapur Ulamara.');
 
         $this->from('/')
             ->post('/locale/en')
@@ -116,9 +126,9 @@ class PublicFrontendTest extends TestCase
         $this->withSession(['locale' => 'en'])
             ->get('/')
             ->assertOk()
-            ->assertSee('ULAM · PROTEIN FROM INDONESIAN WATERS')
-            ->assertSee('CEO MESSAGE')
-            ->assertSee('Become a Partner');
+            ->assertSee('Indonesian Seafood Protein, Made Effortless for Ulamara.')
+            ->assertSee('LEADERSHIP MESSAGE')
+            ->assertSee('B2B Partnership');
 
         $this->withSession(['locale' => 'en'])
             ->get('/about')
@@ -133,10 +143,10 @@ class PublicFrontendTest extends TestCase
 
     public function test_partner_form_supports_query_prefill_validation_and_submission(): void
     {
-        $this->get('/partner?type=horeca&product=Frozen+Tilapia+Fillet')
+        $this->get('/partner?type=horeca&product=Fillet+Tilapia')
             ->assertOk()
             ->assertSee('value="horeca" class="sr-only partner-type-radio" checked', false)
-            ->assertSee('value="Frozen Tilapia Fillet" selected', false);
+            ->assertSee('value="Fillet Tilapia" selected', false);
 
         $this->from('/partner')
             ->post('/partner', [])
@@ -144,14 +154,14 @@ class PublicFrontendTest extends TestCase
             ->assertSessionHasErrors(['partner_type', 'name', 'company', 'email', 'country', 'product', 'volume']);
 
         $response = $this->post('/partner', [
-            'partner_type' => 'overseas-importer',
+            'partner_type' => 'horeca',
             'name' => 'Daniel Carter',
             'company' => 'Pacific Seafood Imports LLC',
             'email' => 'daniel@pacificseafood.example',
-            'country' => 'United States',
-            'product' => 'Tuna Saku, Steak & Poke',
-            'volume' => '1-3 Containers / Quarter',
-            'notes' => 'Looking for 40ft container quote.',
+            'country' => 'Jakarta, Indonesia',
+            'product' => 'Isabella',
+            'volume' => 'Domestic Wholesale / HoReCa',
+            'notes' => 'Butuh penawaran rutin bulanan.',
         ]);
 
         $response->assertRedirect('/partner')

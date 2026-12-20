@@ -2,11 +2,11 @@
 
 /*
 |--------------------------------------------------------------------------
-| Articles (Stories & Insight)
+| Articles — Kabar, Edukasi & Cerita Ulam
 |--------------------------------------------------------------------------
 |
 | Static structured content (phase 1, no database). Bilingual values use
-| ['en' => ..., 'id' => ...] and are resolved with the tr() helper.
+| ['id' => ..., 'en' => ...] and are resolved with the UlamContent::tr() helper.
 |
 */
 
@@ -14,101 +14,101 @@ return [
     [
         'slug' => 'mengenal-ekosistem-perikanan-terintegrasi-ulam',
         'tag' => [
-            'en' => 'COMPANY PROFILE',
-            'id' => 'PROFIL PERUSAHAAN',
+            'id' => 'DI BALIK ULAM',
+            'en' => 'BEHIND ULAM',
         ],
-        'date' => 'October 2026',
+        'date' => 'Oktober 2026',
         'read_time' => [
-            'en' => '4 min read',
             'id' => '4 menit baca',
+            'en' => '4 min read',
         ],
         'img' => '/assets/images/Upload/hero-banner.jpg',
         'title' => [
-            'en' => 'Inside Ulam’s End-to-End Indonesian Seafood Value Chain',
-            'id' => 'Mengenal Rantai Nilai Perikanan Terintegrasi Ulam',
+            'id' => 'Beragam Produk, Satu Identitas: Mengenal Protein Perairan Nusantara dari Ulam',
+            'en' => 'Diverse Products, One Identity: Inside Ulam’s Indonesian Seafood Value Chain',
         ],
         'excerpt' => [
-            'en' => 'How Ulam unites responsible wild capture, freshwater aquaculture, modern processing in Bitung, Semarang, and Sidoarjo, and global distribution under one quality standard.',
-            'id' => 'Bagaimana Ulam menyatukan penangkapan bertanggung jawab, budidaya, fasilitas pengolahan modern di Bitung, Semarang, dan Sidoarjo, serta distribusi global dalam satu standar mutu.',
+            'id' => 'Indonesia adalah peringkat 3 produsen hewan akuatik dunia, namun asupan protein ikan domestik baru 18,88% dari AKP 57g/hari. Ulam hadir mendekatkan protein ikan ke meja Keluarga Indonesia.',
+            'en' => 'Indonesia ranks 3rd worldwide in aquatic animal production, yet domestic fish protein intake sits at 18.88% of the 57g daily target. Ulam bridges that gap with practical seafood.',
         ],
         'paragraphs' => [
-            'en' => [
-                'Ulam operates an end-to-end Indonesian seafood value chain spanning responsible wild capture, freshwater aquaculture, value-added processing, and domestic as well as international trade.',
-                'At our processing hubs, our Bitung facility leads canned yellowfin and skipjack production alongside precooked skipjack loin for global private-label and Indonesian retail markets. Our frozen tuna operations focus on sustainable, carbon-neutral handline tuna finished goods—saku, steaks, and poke—while our Semarang facility processes up to 15 tons per day of aquaculture tilapia into frozen fillets.',
-                'Completing the value chain, our Sidoarjo plant produces superior pasteurized blue swimming crabmeat for Canada and the United States, supported by a nationwide cold-chain seafood trading network and responsible purse seine and handline sourcing.',
-                'Together, these integrated capabilities enable Ulam to guarantee full traceability, consistent supply continuity, and global-grade food safety for partners in over 50 countries.',
-            ],
             'id' => [
-                'Ulam mengelola rantai nilai perikanan Indonesia yang terintegrasi dari hulu hingga hilir, mencakup penangkapan bertanggung jawab, budidaya air tawar, pengolahan bernilai tambah, serta distribusi domestik dan internasional.',
-                'Di lini pengolahan, fasilitas Bitung memproduksi tuna kaleng yellowfin dan skipjack serta precooked skipjack loin bagi merek private label global maupun pasar ritel Indonesia. Pengolahan tuna beku kami menghadirkan produk tuna handline berkelanjutan—saku, steak, dan poke—sementara fasilitas Semarang mengolah hingga 15 ton bahan baku tilapia per hari menjadi fillet beku berkualitas ekspor.',
-                'Melengkapi ekosistem tersebut, fasilitas Sidoarjo memproduksi daging rajungan pasteurisasi untuk pasar Kanada dan Amerika Serikat, diperkuat jaringan perdagangan hasil laut Nusantara dan pengadaan tangkap selektif yang tertelusur.',
-                'Integrasi menyeluruh ini menjadi fondasi Ulam dalam menjamin ketertelusuran, konsistensi pasokan, dan keamanan pangan berstandar dunia bagi mitra di lebih dari 50 negara.',
+                'Indonesia dikenal sebagai negara maritim dengan peringkat 3 produsen hewan akuatik terbesar di dunia (FAO SOFIA 2024). Namun menurut olahan data KKP dan Susenas BPS 2024, rata-rata asupan protein murni dari ikan masyarakat Indonesia baru mencapai 10,76 gram per kapita per hari—atau 18,88% dari Angka Kecukupan Protein harian nasional (57 gram, Kemenkes RI).',
+                'Berangkat dari peluang besar tersebut, Ulam hadir dengan satu payung identitas: Protein Perairan Nusantara. Kami menyatukan pengelolaan mutu dari hulu hingga hilir—mulai dari fasilitas pengalengan tuna di Bitung, pengolahan fillet tilapia di Semarang, hingga daging rajungan di Sidoarjo.',
+                'Untuk Keluarga Indonesia dan Ulamara, Ulam memulai langkah melalui lini tuna kaleng praktis siap olah: Isabella dengan varian rasa lokal, Frabelle yang gurih ekonomis, serta Tuna Royale dengan 70% potongan daging tuna asli tersertifikasi BRC Food.',
+                'Dengan jaminan Halal, BPOM, HACCP, dan distribusi yang menjangkau minimarket hingga pasar ekspor, Ulam ingin menjadikan menu protein ikan jauh lebih mudah, terjangkau, dan dicintai di setiap dapur Indonesia.',
+            ],
+            'en' => [
+                'Indonesia ranks as the world’s 3rd largest producer of aquatic animals (FAO SOFIA 2024). Yet national data (KKP / Susenas BPS 2024) shows daily fish protein intake averages 10.76 grams per capita—just 18.88% of the 57g daily protein recommendation set by the Ministry of Health.',
+                'Ulam bridges that gap under one unifying promise: Protein Perairan Nusantara. We connect end-to-end quality across our Bitung tuna cannery, Semarang tilapia plant, and Sidoarjo crabmeat facility.',
+                'For Indonesian households and Ulamara, Phase 1 leads with ready-to-cook canned tuna: Isabella with authentic local flavors, Frabelle for everyday value, and Tuna Royale with 70% real tuna chunks certified under BRC Food.',
+                'Backed by Halal, BPOM, HACCP, and nationwide availability from minimarkets to global export channels, Ulam makes nutritious fish protein effortless and approachable every day.',
             ],
         ],
     ],
     [
         'slug' => 'dari-bitung-menghadirkan-tuna-untuk-berbagai-pasar',
         'tag' => [
-            'en' => 'PRODUCTS & PROCESSING',
-            'id' => 'PRODUK & PENGOLAHAN',
+            'id' => 'KABAR ULAM',
+            'en' => 'ULAM UPDATES',
         ],
         'date' => 'September 2026',
         'read_time' => [
-            'en' => '3 min read',
             'id' => '3 menit baca',
+            'en' => '3 min read',
         ],
         'img' => '/assets/images/Article/factory.webp',
         'title' => [
-            'en' => 'From Bitung to Global Tables: Expanding Tuna Canning & Precooked Loin',
-            'id' => 'Dari Bitung, Menghadirkan Tuna Berkualitas untuk Berbagai Pasar',
+            'id' => 'Dari Bitung ke Dapur Ulamara: Kisah Isabella, Frabelle & Tuna Royale',
+            'en' => 'From Bitung to Family Kitchens: The Story of Isabella, Frabelle & Tuna Royale',
         ],
         'excerpt' => [
-            'en' => 'How Ulam’s North Sulawesi hub serves international private-label buyers in the US and Australia while launching Tuna Royale for 2026.',
-            'id' => 'Bagaimana fasilitas produksi Ulam di Sulawesi Utara melayani merek private label AS dan Australia sekaligus menyiapkan peluncuran Tuna Royale 2026.',
+            'id' => 'Bagaimana fasilitas pengalengan modern Ulam di Bitung memproses tuna berkualitas ekspor menjadi lauk praktis yang mudah dijangkau di Alfamart, Indomaret, dan toko online.',
+            'en' => 'How Ulam’s modern Bitung cannery turns export-grade tuna into practical, pantry-ready meals stocked across minimarkets and online stores.',
         ],
         'paragraphs' => [
-            'en' => [
-                'Located in Bitung, North Sulawesi—one of Indonesia’s premier tuna landing hubs—Ulam’s canning plant has been producing canned yellowfin and skipjack tuna since 1992 with a daily canning capacity of 100 tons.',
-                'For decades, Ulam has partnered with premium household tuna brands in Australia and the United States across 211, 307, and 603 can formats. In 2024, our Bitung plant further expanded its 211 canning capability and launched a dedicated commercial precooked skipjack loin line.',
-                'In parallel with global private-label growth, Ulam serves Indonesian households and food service kitchens through Isabella, Frabelle, and Pantai Manado—and introduces Tuna Royale in 2026 as a premium 70% real-tuna chunk line crafted for both local and international tastes.',
-            ],
             'id' => [
-                'Berbasis di Bitung, Sulawesi Utara—salah satu sentra pendaratan tuna utama di Indonesia—fasilitas pengalengan Ulam telah memproduksi tuna kaleng yellowfin dan skipjack sejak 1992 dengan kapasitas 100 ton per hari.',
-                'Selama puluhan tahun, Ulam dipercaya sebagai mitra private label merek tuna terkemuka di Australia dan Amerika Serikat untuk ukuran kaleng 211, 307, dan 603. Pada 2024, fasilitas ini memperluas lini ukuran 211 sekaligus mengembangkan lini precooked skipjack loin komersial.',
-                'Seiring ekspansi global tersebut, Ulam juga menghadirkan Isabella, Frabelle, dan Pantai Manado bagi pasar ritel dan food service Indonesia—serta memperkenalkan Tuna Royale pada 2026 sebagai lini premium dengan 70% potongan daging tuna asli.',
+                'Berbasis di Bitung, Sulawesi Utara—salah satu sentra pendaratan tuna terbaik di Indonesia—fasilitas pengalengan Ulam telah beroperasi sejak 1992 dengan kapasitas 100 ton per hari dan standar keamanan pangan internasional BRC Food.',
+                'Kualitas ekspor yang sama kini kami bawa semakin dekat ke dapur Ulamara lewat tiga produk andalan: Isabella (Sambal Goreng, Saus Woku, Cabe dalam Minyak, Minyak Nabati), Frabelle (tuna gurih ekonomis berlabel BPOM & Halal), dan Tuna Royale (70% tuna asli).',
+                'Seluruh produk tuna kaleng Ulam praktis disimpan di suhu ruang, mudah diolah menjadi berbagai variasi menu, dan kini dapat ditemukan di Alfamart, Indomaret, Superindo, Tip Top, Hari-Hari, Hypermart, hingga Ulam Official Store di Shopee, Tokopedia, dan TikTok Shop @proteindariulam.',
+            ],
+            'en' => [
+                'Located in Bitung, North Sulawesi—one of Indonesia’s premier tuna landing hubs—Ulam’s cannery has operated since 1992 with 100 tons/day capacity and BRC Food international certification.',
+                'We bring that same export-grade reliability home through three canned tuna heroes: Isabella (local Indonesian flavors), Frabelle (everyday BPOM & Halal value), and Tuna Royale (70% real tuna chunks).',
+                'Shelf-stable and versatile for busy kitchens, Ulam canned tuna is now reachable at Alfamart, Indomaret, Superindo, Tip Top, Hari-Hari, Hypermart, and Ulam Official Store on Shopee, Tokopedia, and TikTok Shop @proteindariulam.',
             ],
         ],
     ],
     [
         'slug' => 'menjaga-laut-menjaga-masa-depan-perikanan',
         'tag' => [
-            'en' => 'SUSTAINABILITY',
-            'id' => 'KEBERLANJUTAN',
+            'id' => 'JAGA BIRU ULAM',
+            'en' => 'BLUE STEWARDSHIP',
         ],
-        'date' => 'August 2026',
+        'date' => 'Agustus 2026',
         'read_time' => [
-            'en' => '4 min read',
             'id' => '4 menit baca',
+            'en' => '4 min read',
         ],
         'img' => '/assets/images/Upload/underwater.webp',
         'title' => [
-            'en' => 'Protecting Healthy Oceans to Safeguard the Future of Fisheries',
-            'id' => 'Menjaga Laut, Menjaga Masa Depan Perikanan Nusantara',
+            'id' => 'Jaga Biru Ulam: Merawat Laut Nusantara untuk Generasi Si Kecil',
+            'en' => 'Jaga Biru Ulam: Protecting Indonesian Oceans for Future Generations',
         ],
         'excerpt' => [
-            'en' => 'Inside Ulam’s roadmap toward carbon neutrality, selective one-by-one sourcing, and coastal community resilience.',
-            'id' => 'Langkah nyata Ulam menuju netralitas karbon, pengadaan selektif one-by-one, dan pemberdayaan nelayan pesisir.',
+            'id' => 'Langkah nyata Ulam dalam pengadaan selektif, efisiensi energi menuju netralitas karbon, serta pemberdayaan nelayan pesisir.',
+            'en' => 'How Ulam advances selective sourcing, energy efficiency toward carbon neutrality, and coastal community empowerment.',
         ],
         'paragraphs' => [
-            'en' => [
-                'Healthy oceans are the foundation of both coastal livelihoods and long-term global food security. Across Ulam’s operations, environmental stewardship is embedded directly into how we fish, source, and process.',
-                'We focus on sourcing from selective handline vessels while actively measuring and reducing operational carbon emissions, and prioritizing sustainable capture approaches that safeguard skipjack and yellowfin stocks for future generations.',
-                'Through internationally audited frameworks including MSC, Dolphin Safe, IPNLF, Sedex, and Indonesia’s PROPER environmental rating, we provide global buyers with verifiable proof that every shipment supports responsible marine stewardship.',
-            ],
             'id' => [
-                'Laut yang sehat merupakan sumber penghidupan masyarakat pesisir sekaligus fondasi ketahanan pangan global. Di seluruh operasi Ulam, tanggung jawab lingkungan tertanam langsung dalam cara kami menangkap, memilih bahan baku, dan mengolah produk.',
-                'Kami menekankan pengadaan dari kapal handline selektif sambil menekan emisi karbon di rantai pasok, serta menerapkan pendekatan penangkapan berkelanjutan untuk menjaga kelestarian stok cakalang dan yellowfin bagi generasi mendatang.',
-                'Melalui standar yang diaudit secara internasional seperti MSC, Dolphin Safe, IPNLF, Sedex, dan peringkat lingkungan PROPER, kami memberi kepastian nyata kepada mitra global bahwa setiap pengiriman mendukung keberlanjutan ekosistem laut.',
+                'Laut yang sehat adalah warisan terbaik untuk tumbuh kembang generasi Si Kecil. Melalui inisiatif Jaga Biru Ulam, tanggung jawab lingkungan tertanam langsung dalam cara kami memilih bahan baku, mengolah produk, dan menjaga mutu.',
+                'Kami mengutamakan pengadaan dari kapal handline selektif dan praktik tangkap bertanggung jawab agar populasi cakalang serta yellowfin di perairan Nusantara tetap lestari.',
+                'Didukung audit lembaga internasional seperti MSC, Dolphin Safe, IPNLF, Sedex, dan peringkat lingkungan PROPER, Ulam berkomitmen menghadirkan protein perairan Nusantara yang baik bagi keluarga sekaligus baik bagi bumi.',
+            ],
+            'en' => [
+                'Healthy oceans are the best legacy for future generations. Through Jaga Biru Ulam, environmental stewardship is built into how we source, process, and deliver every product.',
+                'We prioritize selective handline vessels and responsible capture practices that safeguard skipjack and yellowfin stocks across Indonesian waters.',
+                'Backed by globally audited standards including MSC, Dolphin Safe, IPNLF, Sedex, and PROPER, Ulam delivers seafood that nourishes families while caring for our oceans.',
             ],
         ],
     ],

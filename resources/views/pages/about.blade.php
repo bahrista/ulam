@@ -9,7 +9,7 @@
     @endphp
 
     <div class="page-fade">
-        <section class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14">
+        <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-14 lg:pb-18">
             @include('partials.breadcrumb', [
                 'items' => [
                     ['label' => __('site.nav.home'), 'href' => route('home')],
@@ -17,40 +17,40 @@
                 ],
             ])
 
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-6 space-y-5">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-ocean-600">{{ __('site.about.eyebrow') }}</p>
-                    <h1 class="text-4xl sm:text-5xl font-display font-extrabold text-navy-900 leading-[1.12]">
+                    <span class="ulam-pill-dark px-4 py-1.5 text-[11px]">{{ __('site.about.eyebrow') }}</span>
+                    <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-teal-dark leading-[1.12]">
                         {{ __('site.about.title') }}
                     </h1>
-                    <p class="text-[17px] text-slate-600 leading-relaxed">
+                    <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
                         {{ __('site.about.intro') }}
                     </p>
                     <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="{{ route('products.index') }}" class="px-6 py-3 rounded-full bg-navy-900 text-white font-semibold text-sm hover:bg-ocean-500 transition-colors">{{ __('site.about.cta_products') }}</a>
-                        <a href="{{ route('partner') }}" class="px-6 py-3 rounded-full border border-slate-200 text-navy-900 font-semibold text-sm hover:border-ocean-500 transition-colors">{{ __('site.about.cta_partner') }}</a>
+                        <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-teal-primary hover:bg-teal-dark text-white font-bold text-sm transition-colors min-h-[48px]">{{ __('site.about.cta_products') }}</a>
+                        <a href="{{ route('partner') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-aqua hover:bg-aqua-soft text-teal-dark font-extrabold text-sm transition-colors min-h-[48px]">{{ __('site.about.cta_partner') }}</a>
                     </div>
                 </div>
                 <div class="lg:col-span-6">
-                    <div class="rounded-3xl overflow-hidden shadow-lg aspect-[16/10] bg-slate-100">
-                        <x-media-image :src="$oceanImg" alt="Ulam Ocean" class="w-full h-full object-cover" />
+                    <div class="rounded-[24px] overflow-hidden border-2 border-aqua shadow-lg aspect-[16/10] bg-white">
+                        <x-media-image :src="$oceanImg" alt="Ulam Perairan Nusantara" class="w-full h-full object-cover" />
                     </div>
                 </div>
             </div>
         </section>
 
         {{-- Value Chain Snapshot --}}
-        <section class="py-16 bg-mist border-y border-slate-200/70">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8">
-                <div class="max-w-2xl mb-10">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-ocean-600 mb-2">{{ __('site.about.snapshot_eyebrow') }}</p>
-                    <h2 class="text-3xl font-display font-bold text-navy-900">{{ __('site.about.snapshot_title') }}</h2>
+        <section class="py-14 lg:py-18 bg-white border-y border-aqua/45">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="max-w-2xl mb-10 space-y-2.5">
+                    <span class="ulam-pill-soft px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">{{ __('site.about.snapshot_eyebrow') }}</span>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary">{{ __('site.about.snapshot_title') }}</h2>
                 </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    @foreach (__('site.about.snapshot') as $item)
-                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80">
-                            <div class="text-3xl font-display font-extrabold text-ocean-600 mb-2">{{ $item['v'] }}</div>
-                            <p class="text-[15px] text-slate-600">{{ $item['l'] }}</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    @foreach (__('site.about.snapshot') as $index => $item)
+                        <div class="{{ $index === 0 ? 'ulam-card-hero' : ($index === 2 ? 'ulam-card-soft' : 'ulam-card') }} p-6">
+                            <div class="text-3xl font-display font-extrabold {{ $index === 0 ? 'text-aqua' : 'text-teal-primary' }} mb-2">{{ $item['v'] }}</div>
+                            <p class="text-[14.5px] {{ $index === 0 ? 'text-aqua-pale' : 'text-ink/85' }}">{{ $item['l'] }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -58,23 +58,23 @@
         </section>
 
         {{-- Facilities & Offices --}}
-        <section class="py-16 lg:py-24 bg-white">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8">
-                <div class="max-w-2xl mb-12">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-ocean-600 mb-2">{{ __('site.about.facilities_eyebrow') }}</p>
-                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-navy-900 mb-3">{{ __('site.about.facilities_title') }}</h2>
-                    <p class="text-[17px] text-slate-600">{{ __('site.about.facilities_subtitle') }}</p>
+        <section class="py-14 lg:py-20 bg-canvas">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8">
+                <div class="max-w-2xl mb-10 space-y-2.5">
+                    <span class="ulam-pill-dark px-3.5 py-1 text-[11px]">{{ __('site.about.facilities_eyebrow') }}</span>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary">{{ __('site.about.facilities_title') }}</h2>
+                    <p class="text-[16px] sm:text-[17px] text-muted">{{ __('site.about.facilities_subtitle') }}</p>
                 </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach ($facilities as $facility)
-                        <div class="rounded-3xl bg-mist border border-slate-200/80 p-7 card-lift">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    @foreach ($facilities as $index => $facility)
+                        <div class="{{ $index % 3 === 1 ? 'ulam-card-soft' : 'ulam-card' }} p-6 sm:p-7 card-lift">
                             <div class="flex items-center justify-between mb-4">
-                                <span class="px-3 py-1 rounded-full bg-white text-ocean-600 text-xs font-bold border border-slate-200">{{ UlamContent::tr($facility['type']) }}</span>
-                                <span class="text-sm font-display font-bold text-slate-400">{{ $facility['num'] }}</span>
+                                <span class="ulam-pill-soft px-3 py-1 text-[11px] bg-white border border-aqua/70">{{ UlamContent::tr($facility['type']) }}</span>
+                                <span class="text-sm font-display font-extrabold text-teal-primary">{{ $facility['num'] }}</span>
                             </div>
-                            <h3 class="text-2xl font-display font-bold text-navy-900">{{ $facility['city'] }}</h3>
-                            <p class="text-sm font-medium text-ocean-600 mb-3">{{ $facility['region'] }}</p>
-                            <p class="text-[15px] text-slate-600 leading-relaxed">{{ UlamContent::tr($facility['desc']) }}</p>
+                            <h3 class="text-2xl font-display font-extrabold text-teal-dark">{{ $facility['city'] }}</h3>
+                            <p class="text-sm font-bold text-teal-primary mb-2.5">{{ $facility['region'] }}</p>
+                            <p class="text-[15px] text-ink/85 leading-relaxed">{{ UlamContent::tr($facility['desc']) }}</p>
                         </div>
                     @endforeach
                 </div>
