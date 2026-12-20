@@ -21,8 +21,7 @@ return [
     ],
     'why_ulam' => [
         'eyebrow' => 'WHY ULAM',
-        'title' => 'Your Warm, Trustworthy Kitchen Companion',
-        'subtitle' => 'Everyday fish protein that fits your budget, stores effortlessly, and celebrates authentic Indonesian flavors.',
+        'title' => 'Ulamara’s Trusted Protein Choice',
         'hero_badge' => '★ Diverse Products. One Identity.',
         'hero_title' => 'Bringing Indonesian Waters Closer to Every Family Table',
         'hero_body' => 'Indonesia ranks 3rd globally in aquatic animal production (FAO SOFIA 2024), yet daily fish protein intake averages 10.76g—just 18.88% of the 57g daily target (KKP/BPS 2024 & Kemenkes RI). Ulam makes nutritious fish easy to love every day.',
@@ -67,8 +66,7 @@ return [
     ],
     'catalog' => [
         'eyebrow' => 'ULAM CATALOG',
-        'title' => 'Explore Indonesian Seafood Across Every Need',
-        'subtitle' => 'Leading with our ready-to-cook canned tuna—Isabella, Frabelle, and Tuna Royale—plus tilapia, frozen tuna, and crabmeat.',
+        'title' => 'Diverse Protein Choices from Ulam',
         'hero_tier' => '★ Flagship · Ready-to-Cook Canned Tuna',
         'portfolio_tier' => 'Supporting Archipelago Seafood Portfolio',
         'view_all' => 'View All Products',
@@ -76,9 +74,8 @@ return [
         'inquire' => 'Request Quote',
     ],
     'where_to_buy' => [
-        'eyebrow' => 'WHERE TO BUY',
-        'title' => 'Close at Minimarkets, Easy Online',
-        'subtitle' => 'Pick up Ulam on your daily shopping run or order straight from our verified official stores.',
+        'eyebrow' => 'DISTRIBUTION CHANNELS',
+        'title' => 'Available at Ulamara’s Favorite Stores',
         'offline_eyebrow' => 'OFFLINE RETAIL',
         'offline_title' => 'Nearby Minimarkets & Supermarkets',
         'offline_desc' => 'Available nationwide at leading minimarkets and modern grocery chains.',
@@ -91,14 +88,13 @@ return [
     ],
     'dapur_ulam' => [
         'eyebrow' => 'DAPUR ULAM',
-        'title' => 'Quick, Foolproof Everyday Recipes',
-        'subtitle' => 'Nutritious dish ideas featuring Ulam canned tuna that kids love and busy families rely on.',
+        'title' => 'Practical & Foolproof Recipe Inspirations',
         'view_all' => 'All Dapur Ulam Recipes',
         'read_recipe' => 'View Recipe',
     ],
     'cerita_ulamara' => [
         'eyebrow' => 'CERITA ULAMARA',
-        'title' => 'Loved in Everyday Family Kitchens',
+        'title' => 'Hear from those who enjoy Protein from Ulam',
         'items' => [
             [
                 'quote' => '“Isabella Sambal Goreng is my morning lifesaver! Just toss it with chilled rice and my kids finish their whole lunchbox.”',
@@ -137,9 +133,8 @@ return [
         'org' => 'Ulam Indonesia',
     ],
     'impact' => [
-        'eyebrow' => 'SCALE & TRUST',
-        'title' => 'Built from Indonesia’s Finest Waters',
-        'subtitle' => 'Trusted by households at home and by retail, HoReCa, and export partners worldwide.',
+        'eyebrow' => 'TRUST',
+        'title' => 'Ulam in Numbers',
         'stats' => [
             ['value' => '1,200+', 'label' => 'Team Across Operations'],
             ['value' => '50+', 'label' => 'Export Countries'],
@@ -149,13 +144,11 @@ return [
     ],
     'cert' => [
         'eyebrow' => 'CERTIFICATION & MEMBERSHIP',
-        'title' => 'Audited Standards Recognized Worldwide',
-        'subtitle' => 'Our food safety, Halal compliance, traceability, and sustainability standards are continuously audited.',
+        'title' => 'Quality Standards Recognized Nationally & Globally',
     ],
     'insight_home' => [
-        'eyebrow' => 'UPDATES & STORIES',
-        'title' => 'Nutrition Education, News & Blue Stewardship',
-        'subtitle' => 'Stories behind Ulam’s quality, product launches, and commitment to protecting Indonesian waters.',
+        'eyebrow' => 'ULAM NEWS & STORIES',
+        'title' => 'Nutrition Education, Product Updates & Blue Stewardship',
         'sustainability_btn' => 'Jaga Biru Ulam',
         'all_articles_btn' => 'All Articles',
         'read_more' => 'Read Story',

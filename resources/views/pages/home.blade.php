@@ -60,16 +60,13 @@
 
         {{-- 2. VALUE PROPOSITION — KENAPA ULAM (1 Deep Teal Hero Card + 6 Bento Pillars) --}}
         <section class="max-w-7xl mx-auto px-4 sm:px-8 py-14 lg:py-20">
-            <div class="max-w-2xl space-y-3 mb-10">
+            <div class="max-w-3xl space-y-3 mb-10">
                 <span class="ulam-pill-soft px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">
                     {{ __('site.why_ulam.eyebrow') }}
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">
                     {{ __('site.why_ulam.title') }}
                 </h2>
-                <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
-                    {{ __('site.why_ulam.subtitle') }}
-                </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
@@ -122,19 +119,16 @@
         </section>
 
         {{-- 3. KATALOG ULAM (Hero Canned Tuna First + Supporting Portfolio) --}}
-        <section id="katalog-ulam" class="py-14 lg:py-20 bg-white border-y border-aqua/45">
+        <section id="katalog-ulam" class="scroll-mt-20 py-14 lg:py-20 bg-white border-y border-aqua/45">
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-                    <div class="max-w-2xl space-y-3">
+                    <div class="max-w-3xl space-y-3">
                         <span class="ulam-pill-dark px-3.5 py-1 text-[11px]">
                             {{ __('site.catalog.eyebrow') }}
                         </span>
                         <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">
                             {{ __('site.catalog.title') }}
                         </h2>
-                        <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
-                            {{ __('site.catalog.subtitle') }}
-                        </p>
                     </div>
                     <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-teal-primary font-bold hover:text-teal-dark transition-colors shrink-0">
                         <span>{{ __('site.catalog.view_all') }}</span>
@@ -188,17 +182,14 @@
         </section>
 
         {{-- 4. TEMPAT BELI — SPLIT BENTO (Offline Retail + Online Market) --}}
-        <section id="tempat-beli" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 lg:py-20">
-            <div class="max-w-2xl space-y-3 mb-10">
+        <section id="tempat-beli" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-8 py-14 lg:py-20">
+            <div class="max-w-3xl space-y-3 mb-10">
                 <span class="ulam-pill-accent px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">
                     {{ __('site.where_to_buy.eyebrow') }}
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">
                     {{ __('site.where_to_buy.title') }}
                 </h2>
-                <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
-                    {{ __('site.where_to_buy.subtitle') }}
-                </p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-6 items-stretch">
@@ -278,16 +269,13 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
                 {{-- Dapur Ulam Recipes --}}
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
-                    <div class="max-w-2xl space-y-3">
+                    <div class="max-w-3xl space-y-3">
                         <span class="ulam-pill-dark px-3.5 py-1 text-[11px]">
                             {{ __('site.dapur_ulam.eyebrow') }}
                         </span>
                         <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">
                             {{ __('site.dapur_ulam.title') }}
                         </h2>
-                        <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">
-                            {{ __('site.dapur_ulam.subtitle') }}
-                        </p>
                     </div>
                     <a href="{{ route('insight.recipes.index') }}" class="inline-flex items-center gap-2 text-teal-primary font-bold hover:text-teal-dark transition-colors shrink-0">
                         <span>{{ __('site.dapur_ulam.view_all') }}</span>
@@ -322,13 +310,13 @@
 
                 {{-- Cerita Ulamara Bento Strip --}}
                 <div class="space-y-6">
-                    <div class="space-y-2">
+                    <div class="max-w-3xl space-y-3">
                         <span class="ulam-pill-soft px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">
                             {{ __('site.cerita_ulamara.eyebrow') }}
                         </span>
-                        <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-teal-primary">
+                        <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">
                             {{ __('site.cerita_ulamara.title') }}
-                        </h3>
+                        </h2>
                     </div>
 
                     <div class="grid md:grid-cols-3 gap-5 items-stretch">
@@ -447,12 +435,11 @@
         {{-- 7. SKALA & KEPERCAYAAN (Deep Teal Band) --}}
         <section class="py-14 lg:py-20 bg-teal-primary text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
-                <div class="max-w-2xl space-y-3 mb-10">
+                <div class="max-w-3xl space-y-3 mb-10">
                     <span class="ulam-pill-accent px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">
                         {{ __('site.impact.eyebrow') }}
                     </span>
-                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-white">{{ __('site.impact.title') }}</h2>
-                    <p class="text-[16px] sm:text-[17px] text-aqua-pale leading-relaxed">{{ __('site.impact.subtitle') }}</p>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-white leading-tight">{{ __('site.impact.title') }}</h2>
                 </div>
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     @foreach (__('site.impact.stats') as $stat)
@@ -468,12 +455,11 @@
         {{-- 8. CERTIFICATION & MEMBERSHIP --}}
         <section class="py-14 lg:py-20 bg-canvas border-b border-aqua/45">
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
-                <div class="max-w-2xl space-y-3 mb-10">
+                <div class="max-w-3xl space-y-3 mb-10">
                     <span class="ulam-pill-dark px-3.5 py-1 text-[11px]">
                         {{ __('site.cert.eyebrow') }}
                     </span>
-                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary">{{ __('site.cert.title') }}</h2>
-                    <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">{{ __('site.cert.subtitle') }}</p>
+                    <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">{{ __('site.cert.title') }}</h2>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
                     @foreach ($certifications as $cert)
@@ -501,12 +487,11 @@
         <section class="py-14 lg:py-20 bg-white border-b border-aqua/40">
             <div class="max-w-7xl mx-auto px-4 sm:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
-                    <div class="max-w-2xl space-y-3">
+                    <div class="max-w-3xl space-y-3">
                         <span class="ulam-pill-soft px-3.5 py-1 text-[11px] uppercase tracking-[0.14em]">
                             {{ __('site.insight_home.eyebrow') }}
                         </span>
-                        <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary">{{ __('site.insight_home.title') }}</h2>
-                        <p class="text-[16px] sm:text-[17px] text-muted leading-relaxed">{{ __('site.insight_home.subtitle') }}</p>
+                        <h2 class="text-2xl sm:text-4xl font-display font-extrabold text-teal-primary leading-tight">{{ __('site.insight_home.title') }}</h2>
                     </div>
                     <div class="flex flex-wrap gap-2.5">
                         <a href="{{ route('insight.sustainability') }}" class="px-5 py-2.5 rounded-full bg-aqua-soft text-teal-dark font-bold text-sm hover:bg-aqua transition-colors min-h-[44px] inline-flex items-center">{{ __('site.insight_home.sustainability_btn') }}</a>

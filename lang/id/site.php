@@ -21,8 +21,7 @@ return [
     ],
     'why_ulam' => [
         'eyebrow' => 'KENAPA ULAM',
-        'title' => 'Sahabat Dapur yang Hangat & Tepercaya',
-        'subtitle' => 'Solusi protein ikan harian yang ramah di kantong, mudah disimpan, dan pas di lidah Keluarga Indonesia.',
+        'title' => 'Sumber Protein Pilihan Ulamara',
         'hero_badge' => '★ Beragam Produk. Satu Identitas.',
         'hero_title' => 'Mendekatkan Protein Ikan Nusantara ke Meja Keluarga Indonesia',
         'hero_body' => 'Indonesia menempati peringkat 3 produsen hewan akuatik terbesar dunia (FAO SOFIA 2024), namun asupan protein murni dari ikan nasional baru mencapai 10,76 gram/hari atau 18,88% dari standar kecukupan 57 gram/hari (KKP/BPS 2024 & Kemenkes RI). Ulam hadir menjembataninya lewat produk yang praktis dan enak.',
@@ -67,8 +66,7 @@ return [
     ],
     'catalog' => [
         'eyebrow' => 'KATALOG ULAM',
-        'title' => 'Beragam Pilihan Protein Perairan Nusantara',
-        'subtitle' => 'Mulai dari lini utama tuna kaleng praktis Isabella, Frabelle, dan Tuna Royale hingga portofolio tilapia dan hasil laut pilihan Ulam.',
+        'title' => 'Beragam Pilihan Protein dari Ulam',
         'hero_tier' => '★ Fokus Utama · Tuna Kaleng Praktis',
         'portfolio_tier' => 'Portofolio Perairan Nusantara Lainnya',
         'view_all' => 'Lihat Semua Produk',
@@ -76,9 +74,8 @@ return [
         'inquire' => 'Minta Penawaran',
     ],
     'where_to_buy' => [
-        'eyebrow' => 'TEMPAT BELI',
-        'title' => 'Dekat di Minimarket, Praktis di Toko Online',
-        'subtitle' => 'Temukan produk Ulam saat belanja harian maupun lewat pengiriman langsung dari toko resmi kami.',
+        'eyebrow' => 'SALURAN DISTRIBUSI',
+        'title' => 'Dapatkan di Toko Favorit Ulamara',
         'offline_eyebrow' => 'OFFLINE RETAIL',
         'offline_title' => 'Minimarket & Supermarket Terdekat',
         'offline_desc' => 'Stok cepat saat belanja kebutuhan harian. Tersedia di minimarket utama dan jaringan supermarket nasional.',
@@ -91,14 +88,13 @@ return [
     ],
     'dapur_ulam' => [
         'eyebrow' => 'DAPUR ULAM',
-        'title' => 'Inspirasi Resep Praktis & Anti-Gagal',
-        'subtitle' => 'Ide masakan cepat berbahan tuna kaleng Ulam yang disukai Si Kecil dan cocok jadi andalan harian Ulamara.',
+        'title' => 'Inspirasi Resep Praktis & Anti Gagal',
         'view_all' => 'Semua Resep Dapur Ulam',
         'read_recipe' => 'Lihat Resep',
     ],
     'cerita_ulamara' => [
         'eyebrow' => 'CERITA ULAMARA',
-        'title' => 'Kata Mereka yang Sudah Memasak Bareng Ulam',
+        'title' => 'Kata mereka yang merasakan nikmatnya Protein dari Ulam',
         'items' => [
             [
                 'quote' => '“Isabella Sambal Goreng jadi penyelamat banget pas pagi mepet! Tinggal tumis bareng nasi dingin, langsung jadi bekal Si Kecil yang lahap.”',
@@ -137,9 +133,8 @@ return [
         'org' => 'Ulam Indonesia',
     ],
     'impact' => [
-        'eyebrow' => 'SKALA & KEPERCAYAAN',
-        'title' => 'Dibangun dari Perairan Terbaik Indonesia',
-        'subtitle' => 'Dipercaya keluarga Indonesia di rumah sekaligus mitra ritel, HoReCa, dan ekspor di berbagai negara.',
+        'eyebrow' => 'KEPERCAYAAN',
+        'title' => 'Ulam dalam Angka',
         'stats' => [
             ['value' => '1.200+', 'label' => 'Tim di Seluruh Operasi'],
             ['value' => '50+', 'label' => 'Negara Tujuan Ekspor'],
@@ -150,12 +145,10 @@ return [
     'cert' => [
         'eyebrow' => 'SERTIFIKASI & KEANGGOTAAN',
         'title' => 'Standar Mutu yang Diakui Nasional & Global',
-        'subtitle' => 'Keamanan pangan, kehalalan, ketertelusuran, dan praktik tangkap berkelanjutan kami diaudit secara berkala.',
     ],
     'insight_home' => [
         'eyebrow' => 'KABAR & CERITA ULAM',
         'title' => 'Edukasi Gizi, Kabar Produk & Aksi Jaga Biru',
-        'subtitle' => 'Ikuti cerita di balik mutu Ulam, kabar ketersediaan produk, hingga langkah kami menjaga laut Nusantara.',
         'sustainability_btn' => 'Jaga Biru Ulam',
         'all_articles_btn' => 'Semua Artikel',
         'read_more' => 'Baca Selengkapnya',
