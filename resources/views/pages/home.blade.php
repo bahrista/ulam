@@ -151,15 +151,22 @@
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     @foreach ($products as $product)
-                        @php $isHero = ($product['tier'] ?? '') === 'hero'; @endphp
+                        @php
+                            $isHero = ($product['tier'] ?? '') === 'hero';
+                            $isContain = ($product['img_fit'] ?? 'cover') === 'contain';
+                            $isFeatured = ($product['home_featured'] ?? false) === true;
+                            $prodCats = UlamContent::productCategories($product);
+                        @endphp
                         <a
                             href="{{ route('products.show', ['slug' => $product['slug']]) }}"
                             data-home-product-card
                             data-category="{{ $product['category'] }}"
-                            class="group {{ $isHero ? 'ulam-card' : 'bg-canvas border-[1.5px] border-aqua/75 rounded-[22px]' }} overflow-hidden card-lift flex flex-col"
+                            data-categories="{{ implode(',', $prodCats) }}"
+                            data-home-featured="{{ $isFeatured ? '1' : '0' }}"
+                            class="group {{ $isHero ? 'ulam-card' : 'bg-canvas border-[1.5px] border-aqua/75 rounded-[22px]' }} overflow-hidden card-lift flex flex-col {{ $isFeatured ? '' : 'hidden' }}"
                         >
-                            <div class="aspect-[4/3] overflow-hidden bg-canvas relative">
-                                <x-media-image :src="$product['img']" :alt="$product['name']" class="w-full h-full object-cover img-zoom" />
+                            <div class="aspect-[4/3] overflow-hidden {{ $isContain ? 'bg-white p-4' : 'bg-canvas' }} relative">
+                                <x-media-image :src="$product['img']" :alt="$product['name']" class="w-full h-full {{ $isContain ? 'object-contain' : 'object-cover' }} img-zoom" />
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm {{ $isHero ? 'bg-aqua text-teal-dark' : 'bg-aqua-tint text-teal-dark border border-aqua/70' }}">
                                     {{ UlamContent::tr($product['badge']) }}
                                 </span>
@@ -169,6 +176,11 @@
                                     <p class="text-xs font-bold text-teal-primary mb-1">{{ UlamContent::tr($product['category_label']) }}</p>
                                     <h3 class="text-lg font-display font-extrabold text-teal-dark group-hover:text-teal-primary transition-colors">{{ $product['name'] }}</h3>
                                     <p class="text-xs text-muted mt-1">{{ UlamContent::tr($product['spec_short']) }}</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        @foreach ($prodCats as $catSlug)
+                                            <span class="bg-aqua-tint text-teal-dark text-xs font-bold px-3 py-1 rounded-full">{{ UlamContent::categoryLabel($catSlug) }}</span>
+                                        @endforeach
+                                    </div>
                                 </div>
                                 <div class="mt-4 pt-3.5 border-t border-aqua/40 flex items-center justify-between text-sm font-bold text-teal-primary group-hover:text-teal-dark">
                                     <span>{{ __('site.catalog.view_detail') }}</span>

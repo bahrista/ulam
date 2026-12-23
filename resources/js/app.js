@@ -97,7 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 homeProductCards.forEach((card) => {
-                    const match = selected === 'all' || card.dataset.category === selected;
+                    const cats = (card.dataset.categories || card.dataset.category || '').split(',');
+                    const match = selected === 'all'
+                        ? card.dataset.homeFeatured !== '0'
+                        : cats.includes(selected);
                     card.classList.toggle('hidden', !match);
                 });
             });
@@ -151,6 +154,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
         partnerRadios.forEach((radio) => {
             radio.addEventListener('change', updatePartnerCards);
+        });
+    }
+
+    // Catalog Filter Bar: Multi-Select Category Dropdown + Sort Auto-Submit
+    const catalogForm = document.getElementById('catalog-filter-form');
+    const catalogDropdown = document.getElementById('catalog-category-dropdown');
+    const catalogToggle = document.getElementById('catalog-category-toggle');
+    const catalogMenu = document.getElementById('catalog-category-menu');
+    const catalogLabel = document.getElementById('catalog-category-label');
+    const catalogCheckboxes = document.querySelectorAll('.catalog-category-checkbox');
+    const catalogReset = document.getElementById('catalog-category-reset');
+    const catalogSort = document.getElementById('catalog-sort-select');
+
+    if (catalogForm && catalogSort) {
+        catalogSort.addEventListener('change', () => {
+            catalogForm.submit();
+        });
+    }
+
+    if (catalogForm && catalogDropdown && catalogToggle && catalogMenu) {
+        const getCheckedSignature = () => Array.from(catalogCheckboxes)
+            .filter((cb) => cb.checked)
+            .map((cb) => cb.value)
+            .join(',');
+
+        const syncCategoryLabel = () => {
+            if (!catalogLabel) return;
+            const checked = Array.from(catalogCheckboxes).filter((cb) => cb.checked);
+            if (checked.length === 0) {
+                catalogLabel.textContent = catalogToggle.dataset.placeholder || 'Semua Kategori';
+            } else if (checked.length === 1) {
+                catalogLabel.textContent = checked[0].dataset.label || checked[0].value;
+            } else {
+                const tpl = catalogToggle.dataset.countTemplate || '__COUNT__ selected';
+                catalogLabel.textContent = tpl.replace('__COUNT__', String(checked.length));
+            }
+        };
+
+        let openSignature = getCheckedSignature();
+
+        catalogToggle.addEventListener('click', () => {
+            const isHidden = catalogMenu.classList.toggle('hidden');
+            catalogToggle.setAttribute('aria-expanded', String(!isHidden));
+            if (!isHidden) {
+                openSignature = getCheckedSignature();
+            }
+        });
+
+        catalogCheckboxes.forEach((cb) => {
+            cb.addEventListener('change', syncCategoryLabel);
+        });
+
+        if (catalogReset) {
+            catalogReset.addEventListener('click', () => {
+                catalogCheckboxes.forEach((cb) => {
+                    cb.checked = false;
+                });
+                syncCategoryLabel();
+                catalogForm.submit();
+            });
+        }
+
+        document.addEventListener('click', (event) => {
+            if (!catalogMenu.classList.contains('hidden') && !catalogDropdown.contains(event.target)) {
+                catalogMenu.classList.add('hidden');
+                catalogToggle.setAttribute('aria-expanded', 'false');
+                if (getCheckedSignature() !== openSignature) {
+                    catalogForm.submit();
+                }
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !catalogMenu.classList.contains('hidden')) {
+                catalogMenu.classList.add('hidden');
+                catalogToggle.setAttribute('aria-expanded', 'false');
+            }
         });
     }
 

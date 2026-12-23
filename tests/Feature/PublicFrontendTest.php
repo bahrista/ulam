@@ -56,10 +56,72 @@ class PublicFrontendTest extends TestCase
         $this->get('/products')
             ->assertOk()
             ->assertSee('Protein Perairan Nusantara untuk Setiap Dapur')
-            ->assertSee('Fokus Utama · Tuna Kaleng Praktis')
+            ->assertSee('id="catalog-filter-form"', false)
+            ->assertSee('id="catalog-sort-select"', false)
+            ->assertSee('name="categories[]"', false)
+            ->assertSee('name="q"', false)
+            ->assertSee('catalog-cover-square')
+            ->assertSee('lg:grid-cols-4')
             ->assertDontSee('/business-line');
 
-        $this->get('/products?category=canned-tuna')->assertOk()->assertSee('Tuna Royale');
+        $this->get('/products?category=canned-tuna')
+            ->assertOk()
+            ->assertSee('Tuna Royale')
+            ->assertSee('Pantai Manado Food Service');
+
+        $this->get('/products?category=demersal')
+            ->assertOk()
+            ->assertSee('Kakap Merah')
+            ->assertSee('Kuwe')
+            ->assertSee('Manyung')
+            ->assertSee('Semar')
+            ->assertSee('Como')
+            ->assertDontSee('Isabella');
+
+        $this->get('/products?category=frozen-seafood')
+            ->assertOk()
+            ->assertSee('Kakap Merah')
+            ->assertSee('Layang')
+            ->assertSee('Nila')
+            ->assertSee('Cumi')
+            ->assertSee('Udang Kupas');
+
+        $this->get('/products?category=tilapia')
+            ->assertOk()
+            ->assertSee('Fillet Tilapia')
+            ->assertSee('Nila');
+
+        $this->get('/products?categories[]=demersal&categories[]=crabmeat')
+            ->assertOk()
+            ->assertSee('Kakap Merah')
+            ->assertSee('Kuwe')
+            ->assertSee('Daging Rajungan')
+            ->assertDontSee('Isabella');
+
+        $this->get('/products?q=kakap')
+            ->assertOk()
+            ->assertSee('Kakap Merah')
+            ->assertDontSee('Isabella');
+
+        $this->get('/products?category=demersal&sort=name-asc')
+            ->assertOk()
+            ->assertSeeInOrder(['Como', 'Kakap Merah', 'Kuwe', 'Manyung', 'Semar']);
+
+        $this->get('/products?category=demersal&sort=name-desc')
+            ->assertOk()
+            ->assertSeeInOrder(['Semar', 'Manyung', 'Kuwe', 'Kakap Merah', 'Como']);
+
+        $this->get('/products?sort=popular')
+            ->assertOk()
+            ->assertSeeInOrder(['Isabella', 'Layang']);
+
+        $this->get('/products/kakap-merah')
+            ->assertOk()
+            ->assertSee('Kakap Merah')
+            ->assertSee('Ikan Demersal')
+            ->assertSee('Ikan &amp; Seafood Beku', false);
+
+        $this->get('/products/kuwe')->assertOk()->assertSee('Kuwe');
         $this->get('/insight/sustainability')->assertOk()->assertSee('JAGA BIRU ULAM');
         $this->get('/insight/recipe')->assertOk()->assertSee('Nasi Goreng Tuna Ulam');
         $this->get('/insight/article')->assertOk()->assertSee('Beragam Produk, Satu Identitas');

@@ -32,16 +32,41 @@ class SiteController extends Controller
 
     public function productsIndex(Request $request): View
     {
-        $allowedCategories = ['all', 'frozen-tuna', 'canned-tuna', 'tilapia', 'crabmeat', 'food-service', 'seafood-trading'];
-        $activeCategory = (string) $request->query('category', 'all');
+        $categories = UlamContent::categories();
+        $validCategories = array_keys($categories);
 
-        if (! in_array($activeCategory, $allowedCategories, true)) {
-            $activeCategory = 'all';
+        $rawCategories = $request->query('categories', []);
+        if (! is_array($rawCategories)) {
+            $rawCategories = [$rawCategories];
+        }
+
+        $legacyCategory = (string) $request->query('category', '');
+        if ($legacyCategory !== '' && $legacyCategory !== 'all') {
+            $rawCategories[] = $legacyCategory;
+        }
+
+        $selectedCategories = array_values(array_unique(array_filter(
+            $rawCategories,
+            fn (mixed $cat): bool => is_string($cat) && in_array($cat, $validCategories, true)
+        )));
+
+        $searchQuery = trim((string) $request->query('q', ''));
+
+        $allowedSorts = ['default', 'popular', 'name-asc', 'name-desc'];
+        $activeSort = (string) $request->query('sort', 'default');
+
+        if (! in_array($activeSort, $allowedSorts, true)) {
+            $activeSort = 'default';
         }
 
         return view('pages.products.index', [
-            'activeCategory' => $activeCategory,
-            'products' => UlamContent::products($activeCategory),
+            'selectedCategories' => $selectedCategories,
+            'activeCategory' => $selectedCategories[0] ?? 'all',
+            'activeSort' => $activeSort,
+            'searchQuery' => $searchQuery,
+            'categories' => $categories,
+            'categoryCounts' => UlamContent::categoryCounts(),
+            'products' => UlamContent::products($selectedCategories, $activeSort, $searchQuery),
         ]);
     }
 
@@ -53,8 +78,18 @@ class SiteController extends Controller
             abort(404);
         }
 
+        $productCategories = array_map(
+            fn (string $cat): array => [
+                'slug' => $cat,
+                'label' => UlamContent::categoryLabel($cat),
+            ],
+            UlamContent::productCategories($product)
+        );
+
         return view('pages.products.show', [
             'product' => $product,
+            'productCategories' => $productCategories,
+            'relatedProducts' => UlamContent::relatedProducts($product, 4),
         ]);
     }
 

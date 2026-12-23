@@ -157,3 +157,12 @@
 .group:hover .img-zoom {
     transform: scale(1.04);
 }
+
+.catalog-cover-square {
+    aspect-ratio: 1 / 1;
+}
+
+.catalog-dropdown-list {
+    max-height: 16rem;
+    overflow-y: auto;
+}
